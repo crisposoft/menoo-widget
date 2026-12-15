@@ -56,6 +56,7 @@ export interface MenuItem {
   price: number;
   images?: Array<{ url: string; thumbnailUrl: string }>;
   options?: ItemOption[];
+  sgrUnits?: number;
   category: string;
   available?: boolean;
   // Promotional pricing embedded by the public API (automatic discounts only).
@@ -74,6 +75,7 @@ export interface OptionChoice {
   _id: string;
   name: string;
   price: number;
+  sgrUnits?: number;
 }
 
 export interface OptionSelection {

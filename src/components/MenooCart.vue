@@ -87,6 +87,10 @@
           <div v-if="hasAnyDiscount" class="summary-savings">
             {{ t("cart.discount.savings", { amount: formatPrice(totalSavings) }) }}
           </div>
+          <div v-if="cartDepositTotal > 0" class="summary-row">
+            <span class="summary-label">{{ t("sgr.fee") }}</span>
+            <span class="summary-value">{{ formatPrice(cartDepositTotal) }}</span>
+          </div>
         </div>
 
         <button
@@ -126,7 +130,12 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { useCart, useCartDiscounts, useFormatPrice } from "../composables";
+import {
+  useCart,
+  useCartDiscounts,
+  useFormatPrice,
+  useSgrDeposit,
+} from "../composables";
 import { i18n } from "../services/i18n";
 import { useRestaurantStore } from "../stores";
 import type { CartItem } from "../types";
@@ -137,6 +146,7 @@ const emit = defineEmits<{
 
 const { cart, updateCartItemQuantity, clearCart } = useCart();
 const { formatPrice } = useFormatPrice();
+const { cartDepositTotal } = useSgrDeposit();
 const { lineDiscounts, totalSavings, discountedSubtotal, hasAnyDiscount } =
   useCartDiscounts();
 const restaurantStore = useRestaurantStore();

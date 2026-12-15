@@ -16,6 +16,7 @@ import {
   roundTwoDecimals,
   type ItemDiscountPricing,
 } from "../utils/discounts";
+import { cartDeposit, isSgrAvailable, sgrDeposit } from "../utils/sgr";
 
 export function useCart() {
   const orderStore = useOrderStore();
@@ -100,6 +101,22 @@ export function useFormatPrice() {
   return {
     formatPrice,
   };
+}
+
+export function useSgrDeposit() {
+  const metadataStore = useMetadataStore();
+  const orderStore = useOrderStore();
+
+  const charged = computed(() => isSgrAvailable(metadataStore.currency));
+
+  const depositFor = (units?: number) =>
+    charged.value ? sgrDeposit(units) : 0;
+
+  const cartDepositTotal = computed(() =>
+    charged.value ? cartDeposit(orderStore.cart.items) : 0,
+  );
+
+  return { charged, depositFor, cartDepositTotal };
 }
 
 export function useItemDiscount(item: MaybeRefOrGetter<MenuItem>) {

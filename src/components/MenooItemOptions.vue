@@ -37,6 +37,13 @@
           <span v-if="choice.price !== 0" class="choice-price">
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
+          <span v-if="depositFor(choice.sgrUnits)" class="choice-deposit">
+            {{
+              t("sgr.deposit", {
+                amount: formatPrice(depositFor(choice.sgrUnits)),
+              })
+            }}
+          </span>
         </label>
       </div>
 
@@ -57,6 +64,13 @@
           <span v-if="choice.price !== 0" class="choice-price">
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
+          <span v-if="depositFor(choice.sgrUnits)" class="choice-deposit">
+            {{
+              t("sgr.deposit", {
+                amount: formatPrice(depositFor(choice.sgrUnits)),
+              })
+            }}
+          </span>
         </label>
       </div>
     </div>
@@ -65,7 +79,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
-import { useFormatPrice } from "../composables";
+import { useFormatPrice, useSgrDeposit } from "../composables";
 import { i18n } from "../services/i18n";
 import type { ItemOption, OptionSelection } from "../types";
 
@@ -98,6 +112,7 @@ const emit = defineEmits<{
 }>();
 
 const { formatPrice } = useFormatPrice();
+const { depositFor } = useSgrDeposit();
 const { t } = i18n.global;
 
 const selections = ref<Map<string, Set<string>>>(new Map());
@@ -245,6 +260,12 @@ watch(
   flex: 1;
   font-size: var(--menoo-font-size-md, 1rem);
   color: var(--menoo-text-primary, #212121);
+}
+
+.choice-deposit {
+  font-size: var(--menoo-font-size-xs, 0.75rem);
+  color: var(--menoo-text-secondary, #757575);
+  white-space: nowrap;
 }
 
 .choice-price {

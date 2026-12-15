@@ -6,17 +6,24 @@
       class="menoo-price__original"
     >{{ formatPrice(item.price) }}</span>
     <span v-if="badgeLabel" class="menoo-price__badge">{{ badgeLabel }}</span>
+    <span v-if="deposit > 0" class="menoo-price__deposit">{{
+      t("sgr.deposit", { amount: formatPrice(deposit) })
+    }}</span>
   </span>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useFormatPrice, useItemDiscount } from "../composables";
+import { useFormatPrice, useItemDiscount, useSgrDeposit } from "../composables";
+import { i18n } from "../services/i18n";
 import type { MenuItem } from "../types";
 
 const props = defineProps<{ item: MenuItem }>();
 
+const { t } = i18n.global;
 const { formatPrice } = useFormatPrice();
+const { depositFor } = useSgrDeposit();
+const deposit = computed(() => depositFor(props.item.sgrUnits));
 const { discountedUnitPrice, badgeLabel } = useItemDiscount(() => props.item);
 
 const mainPriceLabel = computed(() =>
@@ -42,6 +49,12 @@ const mainPriceLabel = computed(() =>
   font-size: var(--menoo-font-size-sm, 0.875rem);
   color: var(--menoo-text-secondary, #757575);
   text-decoration: line-through;
+}
+
+.menoo-price__deposit {
+  flex-basis: 100%;
+  font-size: var(--menoo-font-size-xs, 0.75rem);
+  color: var(--menoo-text-secondary, #757575);
 }
 
 .menoo-price__badge {

@@ -82,5 +82,9 @@
   },
   "errors": {
     "fetchError": "Не удалось загрузить данные ресторана"
+  },
+  "sgr": {
+    "fee": "Залог SGR",
+    "deposit": "+ {amount} залог SGR"
   }
 }

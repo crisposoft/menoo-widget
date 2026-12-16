@@ -116,7 +116,7 @@ export function useSgrDeposit() {
     charged.value ? cartDeposit(orderStore.cart.items) : 0,
   );
 
-  return { charged, depositFor, cartDepositTotal };
+  return { depositFor, cartDepositTotal };
 }
 
 export function useItemDiscount(item: MaybeRefOrGetter<MenuItem>) {

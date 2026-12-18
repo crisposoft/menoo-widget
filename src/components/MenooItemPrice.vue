@@ -6,15 +6,19 @@
       class="menoo-price__original"
     >{{ formatPrice(item.price) }}</span>
     <span v-if="badgeLabel" class="menoo-price__badge">{{ badgeLabel }}</span>
-    <span v-if="deposit > 0" class="menoo-price__deposit">{{
-      t("sgr.deposit", { amount: formatPrice(deposit) })
+    <span v-for="fee in fees" :key="fee.type" class="menoo-price__deposit">{{
+      t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
     }}</span>
   </span>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useFormatPrice, useItemDiscount, useSgrDeposit } from "../composables";
+import {
+  useFormatPrice,
+  useItemDiscount,
+  useProductFees,
+} from "../composables";
 import { i18n } from "../services/i18n";
 import type { MenuItem } from "../types";
 
@@ -22,8 +26,8 @@ const props = defineProps<{ item: MenuItem }>();
 
 const { t } = i18n.global;
 const { formatPrice } = useFormatPrice();
-const { depositFor } = useSgrDeposit();
-const deposit = computed(() => depositFor(props.item.sgrUnits));
+const { feesFor } = useProductFees();
+const fees = computed(() => feesFor(props.item));
 const { discountedUnitPrice, badgeLabel } = useItemDiscount(() => props.item);
 
 const mainPriceLabel = computed(() =>

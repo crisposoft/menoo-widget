@@ -10,6 +10,7 @@ import {
 } from "./stores";
 import type { Cart, WidgetConfig } from "./types";
 import { transformCartForApi, type ApiOrderItem } from "./utils/cart";
+import { cartDeliveryFee } from "./utils/fees";
 
 // Import and register components
 import { registerComponents } from "./components";
@@ -156,17 +157,15 @@ export class MenooSDK {
     const orderStore = useOrderStore(pinia);
     const restaurantStore = useRestaurantStore(pinia);
     const cart = orderStore.getCart;
-    const restaurant = restaurantStore.data;
-    const mode = orderStore.type;
 
-    let deliveryFee = 0;
-    if (restaurant && mode === "delivery") {
-      const threshold = restaurant.delivery.feeThreshold || 0;
-      const fee = restaurant.delivery.fee || 0;
-      deliveryFee = cart.totalPrice >= threshold ? 0 : fee;
-    }
-
-    return cart.totalPrice + deliveryFee;
+    return (
+      cart.totalPrice +
+      cartDeliveryFee(
+        restaurantStore.data?.fees,
+        orderStore.type,
+        cart.totalPrice
+      )
+    );
   }
 
   /**

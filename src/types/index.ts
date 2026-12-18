@@ -1,4 +1,8 @@
-import type { ItemDiscountPricing, PublicDiscount } from "../utils/discounts";
+import type {
+  DiscountOrderType,
+  ItemDiscountPricing,
+  PublicDiscount,
+} from "../utils/discounts";
 
 // Core data types
 export interface Restaurant {
@@ -26,17 +30,13 @@ export type FeeType =
   | "packaging"
   | "card"
   | "sgr";
-export type FeeOrderType = "delivery" | "pickup" | "table";
-
 export interface RestaurantFee {
   _id: string;
   type: FeeType;
   name: string;
   price: number;
-  orderTypes: FeeOrderType[];
+  orderTypes: DiscountOrderType[];
   waiveFrom?: number;
-  fromDistance?: number;
-  paymentMethods?: Array<"online" | "COD" | "POD" | "pos">;
 }
 
 export interface FeeReference {

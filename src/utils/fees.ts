@@ -1,10 +1,10 @@
 import type {
-  FeeOrderType,
   FeeType,
   MenuItem,
   OptionSelection,
   RestaurantFee,
 } from "../types";
+import type { DiscountOrderType } from "./discounts";
 
 export interface FeeLine {
   type: FeeType;
@@ -12,22 +12,14 @@ export interface FeeLine {
   price: number;
 }
 
-const isProductFee = (fee: RestaurantFee) => fee.type === "sgr";
-
-export const deliveryFeeOf = (
-  catalog: RestaurantFee[] = [],
-  orderType: FeeOrderType = "delivery"
-) =>
-  catalog.find(
-    (fee) => fee.type === "delivery" && fee.orderTypes.includes(orderType)
-  );
-
 export const cartDeliveryFee = (
-  catalog: RestaurantFee[] | undefined,
-  orderType: FeeOrderType,
+  catalog: RestaurantFee[] = [],
+  orderType: DiscountOrderType,
   subtotal: number
 ) => {
-  const fee = deliveryFeeOf(catalog, orderType);
+  const fee = catalog.find(
+    (entry) => entry.type === "delivery" && entry.orderTypes.includes(orderType)
+  );
   return fee && subtotal < (fee.waiveFrom ?? Infinity) ? fee.price : 0;
 };
 
@@ -45,7 +37,7 @@ export const sumFees = (fees: FeeLine[]): FeeLine[] => {
 
 export const productFees = (
   catalog: RestaurantFee[] = [],
-  orderType: FeeOrderType,
+  orderType: DiscountOrderType,
   item: Pick<MenuItem, "fees" | "options">,
   selected: OptionSelection[] = [],
   count = 1
@@ -62,7 +54,7 @@ export const productFees = (
 
   const lines = references.flatMap(({ fee: feeId, quantity }) => {
     const fee = catalog.find((entry) => entry._id === feeId);
-    if (!fee || !isProductFee(fee) || !fee.orderTypes.includes(orderType)) {
+    if (!fee || !fee.orderTypes.includes(orderType)) {
       return [];
     }
     const { type, name, price } = fee;

@@ -1,4 +1,8 @@
-import type { ItemDiscountPricing, PublicDiscount } from "../utils/discounts";
+import type {
+  DiscountOrderType,
+  ItemDiscountPricing,
+  PublicDiscount,
+} from "../utils/discounts";
 
 // Core data types
 export interface Restaurant {
@@ -9,16 +13,35 @@ export interface Restaurant {
     city?: string;
   };
   delivery: DeliveryConfig;
+  fees: RestaurantFee[];
   schedule?: Schedule;
   status?: "open" | "closed";
 }
 
 export interface DeliveryConfig {
-  fee: number;
-  feeThreshold: number;
   types: Array<"delivery" | "pickup">;
   supportedPayments: Array<"COD" | "online">;
   schedule?: Schedule;
+}
+
+export type FeeType =
+  | "delivery"
+  | "longDistance"
+  | "packaging"
+  | "card"
+  | "sgr";
+export interface RestaurantFee {
+  _id: string;
+  type: FeeType;
+  name: string;
+  price: number;
+  orderTypes: DiscountOrderType[];
+  waiveFrom?: number;
+}
+
+export interface FeeReference {
+  fee: string;
+  quantity: number;
 }
 
 export interface Schedule {
@@ -56,6 +79,7 @@ export interface MenuItem {
   price: number;
   images?: Array<{ url: string; thumbnailUrl: string }>;
   options?: ItemOption[];
+  fees?: FeeReference[];
   category: string;
   available?: boolean;
   // Promotional pricing embedded by the public API (automatic discounts only).
@@ -74,6 +98,7 @@ export interface OptionChoice {
   _id: string;
   name: string;
   price: number;
+  fees?: FeeReference[];
 }
 
 export interface OptionSelection {

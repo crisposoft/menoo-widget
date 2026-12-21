@@ -87,9 +87,9 @@
           <div v-if="hasAnyDiscount" class="summary-savings">
             {{ t("cart.discount.savings", { amount: formatPrice(totalSavings) }) }}
           </div>
-          <div v-if="cartDepositTotal > 0" class="summary-row">
-            <span class="summary-label">{{ t("sgr.fee") }}</span>
-            <span class="summary-value">{{ formatPrice(cartDepositTotal) }}</span>
+          <div v-for="fee in cartFees" :key="fee.type" class="summary-row">
+            <span class="summary-label">{{ t(`${fee.type}.fee`) }}</span>
+            <span class="summary-value">{{ formatPrice(fee.price) }}</span>
           </div>
         </div>
 
@@ -134,7 +134,7 @@ import {
   useCart,
   useCartDiscounts,
   useFormatPrice,
-  useSgrDeposit,
+  useProductFees,
 } from "../composables";
 import { i18n } from "../services/i18n";
 import { useRestaurantStore } from "../stores";
@@ -146,7 +146,7 @@ const emit = defineEmits<{
 
 const { cart, updateCartItemQuantity, clearCart } = useCart();
 const { formatPrice } = useFormatPrice();
-const { cartDepositTotal } = useSgrDeposit();
+const { cartFees } = useProductFees();
 const { lineDiscounts, totalSavings, discountedSubtotal, hasAnyDiscount } =
   useCartDiscounts();
 const restaurantStore = useRestaurantStore();

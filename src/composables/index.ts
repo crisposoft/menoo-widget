@@ -16,25 +16,26 @@ import {
   roundTwoDecimals,
   type ItemDiscountPricing,
 } from "../utils/discounts";
-import { cartDeposit, isSgrAvailable, sgrDeposit } from "../utils/sgr";
+import {
+  cartDeliveryFee,
+  itemSurcharges,
+  productFees,
+  sumFees,
+} from "../utils/fees";
 
 export function useCart() {
   const orderStore = useOrderStore();
+  const restaurantStore = useRestaurantStore();
 
   const cart = computed(() => orderStore.getCart);
 
-  const deliveryFee = computed(() => {
-    const restaurantStore = useRestaurantStore();
-    const restaurant = restaurantStore.data;
-    const mode = orderStore.type;
-
-    if (!restaurant || mode !== "delivery") return 0;
-
-    const threshold = restaurant.delivery.feeThreshold || 0;
-    const fee = restaurant.delivery.fee || 0;
-
-    return cart.value.totalPrice >= threshold ? 0 : fee;
-  });
+  const deliveryFee = computed(() =>
+    cartDeliveryFee(
+      restaurantStore.data?.delivery.zones,
+      orderStore.type,
+      cart.value.totalPrice
+    )
+  );
 
   const totalWithDelivery = computed(
     () => cart.value.totalPrice + deliveryFee.value
@@ -103,20 +104,35 @@ export function useFormatPrice() {
   };
 }
 
-export function useSgrDeposit() {
-  const metadataStore = useMetadataStore();
+export function useProductFees() {
+  const restaurantStore = useRestaurantStore();
   const orderStore = useOrderStore();
 
-  const charged = computed(() => isSgrAvailable(metadataStore.currency));
+  const feesFor = (
+    item: Pick<MenuItem, "fees" | "options">,
+    options?: OptionSelection[],
+    count?: number
+  ) =>
+    productFees(
+      restaurantStore.data?.productFees,
+      orderStore.type,
+      item,
+      options,
+      count
+    );
 
-  const depositFor = (units?: number) =>
-    charged.value ? sgrDeposit(units) : 0;
-
-  const cartDepositTotal = computed(() =>
-    charged.value ? cartDeposit(orderStore.cart.items) : 0,
+  const cartFees = computed(() =>
+    sumFees(
+      orderStore.cart.items.flatMap((cartItem) =>
+        feesFor(cartItem.item, cartItem.options, cartItem.quantity)
+      )
+    )
   );
 
-  return { depositFor, cartDepositTotal };
+  const surchargesFor = (item: Pick<MenuItem, "surcharges">) =>
+    itemSurcharges(item, orderStore.type);
+
+  return { feesFor, cartFees, surchargesFor };
 }
 
 export function useItemDiscount(item: MaybeRefOrGetter<MenuItem>) {

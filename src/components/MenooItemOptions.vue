@@ -37,12 +37,12 @@
           <span v-if="choice.price !== 0" class="choice-price">
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
-          <span v-if="depositFor(choice.sgrUnits)" class="choice-deposit">
-            {{
-              t("sgr.deposit", {
-                amount: formatPrice(depositFor(choice.sgrUnits)),
-              })
-            }}
+          <span
+            v-for="fee in feesFor({ fees: choice.fees })"
+            :key="fee.type"
+            class="choice-deposit"
+          >
+            {{ t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) }) }}
           </span>
         </label>
       </div>
@@ -64,12 +64,12 @@
           <span v-if="choice.price !== 0" class="choice-price">
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
-          <span v-if="depositFor(choice.sgrUnits)" class="choice-deposit">
-            {{
-              t("sgr.deposit", {
-                amount: formatPrice(depositFor(choice.sgrUnits)),
-              })
-            }}
+          <span
+            v-for="fee in feesFor({ fees: choice.fees })"
+            :key="fee.type"
+            class="choice-deposit"
+          >
+            {{ t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) }) }}
           </span>
         </label>
       </div>
@@ -79,7 +79,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
-import { useFormatPrice, useSgrDeposit } from "../composables";
+import { useFormatPrice, useProductFees } from "../composables";
 import { i18n } from "../services/i18n";
 import type { ItemOption, OptionSelection } from "../types";
 
@@ -112,7 +112,7 @@ const emit = defineEmits<{
 }>();
 
 const { formatPrice } = useFormatPrice();
-const { depositFor } = useSgrDeposit();
+const { feesFor } = useProductFees();
 const { t } = i18n.global;
 
 const selections = ref<Map<string, Set<string>>>(new Map());

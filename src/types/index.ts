@@ -13,6 +13,7 @@ export interface Restaurant {
     city?: string;
   };
   delivery: DeliveryConfig;
+  derivedData?: { deliveryZone?: DeliveryZone };
   productFees?: ProductFeeRule[];
   schedule?: Schedule;
   status?: "open" | "closed";
@@ -29,7 +30,6 @@ export interface DeliveryConfig {
   types: Array<"delivery" | "pickup">;
   supportedPayments: Array<"COD" | "online">;
   schedule?: Schedule;
-  zones: DeliveryZone[];
 }
 
 export type ProductFeeType = "sgr";

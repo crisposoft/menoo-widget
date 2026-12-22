@@ -6,6 +6,7 @@ import {
   useOrderStore,
   useRestaurantStore,
 } from "../stores";
+import { i18n } from "../services/i18n";
 import type { MenuItem, OptionSelection } from "../types";
 import { transformCartForApi, type ApiOrderItem } from "../utils/cart";
 import {
@@ -16,30 +17,12 @@ import {
   roundTwoDecimals,
   type ItemDiscountPricing,
 } from "../utils/discounts";
-import {
-  cartDeliveryFee,
-  itemSurcharges,
-  productFees,
-  sumFees,
-} from "../utils/fees";
+import { itemSurcharges, productFees, sumFees } from "../utils/fees";
 
 export function useCart() {
   const orderStore = useOrderStore();
-  const restaurantStore = useRestaurantStore();
 
   const cart = computed(() => orderStore.getCart);
-
-  const deliveryFee = computed(() =>
-    cartDeliveryFee(
-      restaurantStore.data?.delivery.zones,
-      orderStore.type,
-      cart.value.totalPrice
-    )
-  );
-
-  const totalWithDelivery = computed(
-    () => cart.value.totalPrice + deliveryFee.value
-  );
 
   const getCartForApi = (): ApiOrderItem[] => {
     return transformCartForApi(cart.value.items);
@@ -68,8 +51,6 @@ export function useCart() {
 
   return {
     cart,
-    deliveryFee,
-    totalWithDelivery,
     addToCart,
     updateCartItemQuantity,
     removeFromCart,
@@ -129,10 +110,27 @@ export function useProductFees() {
     )
   );
 
-  const surchargesFor = (item: Pick<MenuItem, "surcharges">) =>
-    itemSurcharges(item, orderStore.type);
+  const { t } = i18n.global;
+  const { formatPrice } = useFormatPrice();
 
-  return { feesFor, cartFees, surchargesFor };
+  const chargeLabels = (
+    item: Pick<MenuItem, "fees" | "options" | "surcharges">
+  ) => [
+    ...feesFor(item).map((fee) =>
+      t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
+    ),
+    ...itemSurcharges(item, orderStore.type).map(({ name, charge }) =>
+      t("surcharge.label", {
+        name,
+        amount:
+          charge.kind === "fixed"
+            ? formatPrice(charge.amount ?? 0)
+            : `${charge.percentage}%`,
+      })
+    ),
+  ];
+
+  return { cartFees, chargeLabels };
 }
 
 export function useItemDiscount(item: MaybeRefOrGetter<MenuItem>) {

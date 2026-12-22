@@ -13,19 +13,17 @@ export interface FeeLine {
   price: number;
 }
 
-// the widget does not know the customer's address, so it estimates with the first zone
+// without the customer's address the api gives the first zone, so this is an estimate
 export const cartDeliveryFee = (
-  zones: DeliveryZone[] = [],
+  zone: DeliveryZone | undefined,
   orderType: DiscountOrderType,
   subtotal: number
-) => {
-  const [zone] = zones;
-  return orderType === "delivery" &&
+) =>
+  orderType === "delivery" &&
     zone &&
     !(zone.freeFrom && subtotal >= zone.freeFrom)
     ? zone.price
     : 0;
-};
 
 export const sumFees = (fees: FeeLine[]): FeeLine[] => {
   const totals = new Map<ProductFeeType, FeeLine>();

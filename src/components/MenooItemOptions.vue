@@ -38,11 +38,11 @@
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
           <span
-            v-for="fee in feesFor({ fees: choice.fees })"
-            :key="fee.type"
+            v-for="label in chargeLabels({ fees: choice.fees })"
+            :key="label"
             class="choice-deposit"
           >
-            {{ t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) }) }}
+            {{ label }}
           </span>
         </label>
       </div>
@@ -65,11 +65,11 @@
             {{ choice.price > 0 ? "+" : "" }}{{ formatPrice(choice.price) }}
           </span>
           <span
-            v-for="fee in feesFor({ fees: choice.fees })"
-            :key="fee.type"
+            v-for="label in chargeLabels({ fees: choice.fees })"
+            :key="label"
             class="choice-deposit"
           >
-            {{ t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) }) }}
+            {{ label }}
           </span>
         </label>
       </div>
@@ -112,7 +112,7 @@ const emit = defineEmits<{
 }>();
 
 const { formatPrice } = useFormatPrice();
-const { feesFor } = useProductFees();
+const { chargeLabels } = useProductFees();
 const { t } = i18n.global;
 
 const selections = ref<Map<string, Set<string>>>(new Map());

@@ -6,22 +6,11 @@
       class="menoo-price__original"
     >{{ formatPrice(item.price) }}</span>
     <span v-if="badgeLabel" class="menoo-price__badge">{{ badgeLabel }}</span>
-    <span v-for="fee in fees" :key="fee.type" class="menoo-price__deposit">{{
-      t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
-    }}</span>
     <span
-      v-for="{ _id, name, charge } in surcharges"
-      :key="_id"
+      v-for="label in charges"
+      :key="label"
       class="menoo-price__deposit"
-    >{{
-      t("surcharge.label", {
-        name,
-        amount:
-          charge.kind === "fixed"
-            ? formatPrice(charge.amount ?? 0)
-            : `${charge.percentage}%`,
-      })
-    }}</span>
+    >{{ label }}</span>
   </span>
 </template>
 
@@ -32,16 +21,13 @@ import {
   useItemDiscount,
   useProductFees,
 } from "../composables";
-import { i18n } from "../services/i18n";
 import type { MenuItem } from "../types";
 
 const props = defineProps<{ item: MenuItem }>();
 
-const { t } = i18n.global;
 const { formatPrice } = useFormatPrice();
-const { feesFor, surchargesFor } = useProductFees();
-const fees = computed(() => feesFor(props.item));
-const surcharges = computed(() => surchargesFor(props.item));
+const { chargeLabels } = useProductFees();
+const charges = computed(() => chargeLabels(props.item));
 const { discountedUnitPrice, badgeLabel } = useItemDiscount(() => props.item);
 
 const mainPriceLabel = computed(() =>

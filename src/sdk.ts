@@ -161,7 +161,7 @@ export class MenooSDK {
     return (
       cart.totalPrice +
       cartDeliveryFee(
-        restaurantStore.data?.delivery.zones,
+        restaurantStore.data?.derivedData?.deliveryZone,
         orderStore.type,
         cart.totalPrice
       )

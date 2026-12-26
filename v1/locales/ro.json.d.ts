@@ -82,6 +82,13 @@ declare const _default: {
   },
   "errors": {
     "fetchError": "Nu s-au putut încărca datele restaurantului"
+  },
+  "sgr": {
+    "fee": "Garanție SGR",
+    "deposit": "+ {amount} garanție SGR"
+  },
+  "surcharge": {
+    "label": "+ {amount} {name}"
   }
 }
 ;

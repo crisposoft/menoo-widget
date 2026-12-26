@@ -100,13 +100,17 @@ const item$2 = { "addToCart": "Add to cart", "options": "Options", "required": "
 const dialog$2 = { "note": "Special requests", "notePlaceholder": "Add a note for this item (e.g., no onions)...", "addToCart": "Add to cart • {price}", "options": { "required": "Required", "optional": "Optional", "singleChoice": "Choose one", "multipleChoice": "Choose multiple" } };
 const restaurant$2 = { "open": "Open", "closed": "Closed", "today": "Today", "closed_today": "Closed today", "delivery": "Delivery", "pickup": "Pickup", "seeOnMenoo": "See on Menoo" };
 const errors$2 = { "fetchError": "Failed to load restaurant data" };
+const sgr$2 = { "fee": "SGR deposit", "deposit": "+ {amount} SGR deposit" };
+const surcharge$2 = { "label": "+ {amount} {name}" };
 const enTranslations = {
   cart: cart$2,
   menu: menu$2,
   item: item$2,
   dialog: dialog$2,
   restaurant: restaurant$2,
-  errors: errors$2
+  errors: errors$2,
+  sgr: sgr$2,
+  surcharge: surcharge$2
 };
 const cart$1 = { "title": "Coșul tău", "empty": "Coșul tău este gol", "addToCart": "Adaugă în coș", "add": "Adaugă", "remove": "Elimină", "subtotal": "Subtotal produse", "deliveryFee": "Cost livrare", "deliveryFreeOver": "Livrare gratuită pentru comenzi peste {amount}", "total": "Total", "checkout": "Continuă la finalizare", "free": "Gratuit", "clear": "Golește coșul", "clearConfirmTitle": "Golești coșul?", "clearConfirmMessage": "Toate produsele vor fi eliminate din coș.", "clearConfirmYes": "Da, golește", "clearConfirmNo": "Anulează", "discount": { "badge": { "scope": { "order": "la toată comanda", "items": "la unele articole" }, "target": { "menus": { "one": "la meniul {names}", "many": "la meniurile {names}" }, "categories": { "one": "la categoria {names}", "many": "la categoriile {names}" }, "products": { "one": "la {names}", "many": "la {names}" } }, "more": "{names} +{count}", "orderType": { "delivery": "livrare", "pickup": "ridicare", "table": "la masă" } }, "savings": "Ai economisit {amount}" } };
 const menu$1 = { "search": "Caută", "categories": "Categorii", "noResults": "Nu s-au găsit produse" };
@@ -114,13 +118,17 @@ const item$1 = { "addToCart": "Adaugă în coș", "options": "Opțiuni", "requir
 const dialog$1 = { "note": "Solicitări speciale", "notePlaceholder": "Adaugă o notă pentru acest produs (ex: fără ceapă)...", "addToCart": "Adaugă în coș • {price}", "options": { "required": "Obligatoriu", "optional": "Opțional", "singleChoice": "Alege unul", "multipleChoice": "Alege multiple" } };
 const restaurant$1 = { "open": "Deschis", "closed": "Închis", "today": "Astăzi", "closed_today": "Închis astăzi", "delivery": "Livrare", "pickup": "Ridicare personală", "seeOnMenoo": "Vezi pe Menoo" };
 const errors$1 = { "fetchError": "Nu s-au putut încărca datele restaurantului" };
+const sgr$1 = { "fee": "Garanție SGR", "deposit": "+ {amount} garanție SGR" };
+const surcharge$1 = { "label": "+ {amount} {name}" };
 const roTranslations = {
   cart: cart$1,
   menu: menu$1,
   item: item$1,
   dialog: dialog$1,
   restaurant: restaurant$1,
-  errors: errors$1
+  errors: errors$1,
+  sgr: sgr$1,
+  surcharge: surcharge$1
 };
 const cart = { "title": "Ваша корзина", "empty": "Ваша корзина пуста", "addToCart": "Добавить в корзину", "add": "Добавить", "remove": "Удалить", "subtotal": "Промежуточный итог", "deliveryFee": "Стоимость доставки", "deliveryFreeOver": "Бесплатная доставка при заказе от {amount}", "total": "Итого", "checkout": "Перейти к оформлению", "free": "Бесплатно", "clear": "Очистить корзину", "clearConfirmTitle": "Очистить корзину?", "clearConfirmMessage": "Все товары будут удалены из корзины.", "clearConfirmYes": "Да, очистить", "clearConfirmNo": "Отмена", "discount": { "badge": { "scope": { "order": "на весь заказ", "items": "на некоторые товары" }, "target": { "menus": { "one": "на меню {names}", "many": "на меню {names}" }, "categories": { "one": "на категорию {names}", "many": "на категории {names}" }, "products": { "one": "на {names}", "many": "на {names}" } }, "more": "{names} +{count}", "orderType": { "delivery": "доставка", "pickup": "самовывоз", "table": "в зале" } }, "savings": "Вы сэкономили {amount}" } };
 const menu = { "search": "Поиск", "categories": "Категории", "noResults": "Товары не найдены" };
@@ -128,13 +136,17 @@ const item = { "addToCart": "Добавить в корзину", "options": "О
 const dialog = { "note": "Специальные запросы", "notePlaceholder": "Добавьте замечание для этого товара (например, без лука)...", "addToCart": "Добавить в корзину • {price}", "options": { "required": "Обязательно", "optional": "Необязательно", "singleChoice": "Выберите один", "multipleChoice": "Выберите несколько" } };
 const restaurant = { "open": "Открыто", "closed": "Закрыто", "today": "Сегодня", "closed_today": "Сегодня закрыто", "delivery": "Доставка", "pickup": "Самовывоз", "seeOnMenoo": "Смотреть на Menoo" };
 const errors = { "fetchError": "Не удалось загрузить данные ресторана" };
+const sgr = { "fee": "Залог SGR", "deposit": "+ {amount} залог SGR" };
+const surcharge = { "label": "+ {amount} {name}" };
 const ruTranslations = {
   cart,
   menu,
   item,
   dialog,
   restaurant,
-  errors
+  errors,
+  sgr,
+  surcharge
 };
 class I18nService {
   constructor() {
@@ -8521,21 +8533,51 @@ function transformCartItemForApi(cartItem) {
 function transformCartForApi(cartItems) {
   return cartItems.map(transformCartItemForApi);
 }
+const cartDeliveryFee = (zone, orderType, subtotal) => orderType === "delivery" && zone && !(zone.freeFrom && subtotal >= zone.freeFrom) ? zone.price : 0;
+const sumFees = (fees) => {
+  const totals = /* @__PURE__ */ new Map();
+  fees.forEach((fee) => {
+    const total = totals.get(fee.type);
+    totals.set(
+      fee.type,
+      total ? { ...total, price: total.price + fee.price } : { ...fee }
+    );
+  });
+  return [...totals.values()];
+};
+const productFees = (rules = [], orderType, item2, selected = [], count = 1) => {
+  const quantities = /* @__PURE__ */ new Map();
+  [
+    ...item2.fees ?? [],
+    ...selected.flatMap(({ option, choices }) => {
+      var _a, _b;
+      const values = ((_b = (_a = item2.options) == null ? void 0 : _a.find((o) => o._id === option)) == null ? void 0 : _b.values) ?? [];
+      return choices.flatMap(
+        (choiceId) => {
+          var _a2;
+          return ((_a2 = values.find((c) => c._id === choiceId)) == null ? void 0 : _a2.fees) ?? [];
+        }
+      );
+    })
+  ].forEach(
+    ({ type, quantity }) => quantities.set(type, (quantities.get(type) ?? 0) + quantity)
+  );
+  return rules.filter((rule) => rule.orderTypes.includes(orderType)).flatMap((rule) => {
+    const quantity = quantities.get(rule.type);
+    return quantity ? [{ type: rule.type, price: rule.price * quantity * count }] : [];
+  });
+};
+const cartProductFees = (rules, orderType, items) => sumFees(
+  items.flatMap(
+    ({ item: item2, options, quantity }) => productFees(rules, orderType, item2, options, quantity)
+  )
+);
+const itemSurcharges = (item2, orderType) => (item2.surcharges ?? []).filter(
+  (surcharge2) => surcharge2.orderTypes.includes(orderType)
+);
 function useCart() {
   const orderStore = useOrderStore();
   const cart2 = computed(() => orderStore.getCart);
-  const deliveryFee = computed(() => {
-    const restaurantStore = useRestaurantStore();
-    const restaurant2 = restaurantStore.data;
-    const mode = orderStore.type;
-    if (!restaurant2 || mode !== "delivery") return 0;
-    const threshold = restaurant2.delivery.feeThreshold || 0;
-    const fee = restaurant2.delivery.fee || 0;
-    return cart2.value.totalPrice >= threshold ? 0 : fee;
-  });
-  const totalWithDelivery = computed(
-    () => cart2.value.totalPrice + deliveryFee.value
-  );
   const getCartForApi = () => {
     return transformCartForApi(cart2.value.items);
   };
@@ -8553,8 +8595,6 @@ function useCart() {
   };
   return {
     cart: cart2,
-    deliveryFee,
-    totalWithDelivery,
     addToCart,
     updateCartItemQuantity,
     removeFromCart,
@@ -8581,6 +8621,41 @@ function useFormatPrice() {
   return {
     formatPrice
   };
+}
+function useProductFees() {
+  const restaurantStore = useRestaurantStore();
+  const orderStore = useOrderStore();
+  const cartFees = computed(
+    () => {
+      var _a;
+      return cartProductFees(
+        (_a = restaurantStore.data) == null ? void 0 : _a.productFees,
+        orderStore.type,
+        orderStore.cart.items
+      );
+    }
+  );
+  const { t } = i18n.global;
+  const { formatPrice } = useFormatPrice();
+  const chargeLabels = (item2) => {
+    var _a;
+    return [
+      ...productFees(
+        (_a = restaurantStore.data) == null ? void 0 : _a.productFees,
+        orderStore.type,
+        item2
+      ).map(
+        (fee) => t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
+      ),
+      ...itemSurcharges(item2, orderStore.type).map(
+        ({ name, charge }) => t("surcharge.label", {
+          name,
+          amount: charge.kind === "fixed" ? formatPrice(charge.amount ?? 0) : `${charge.percentage}%`
+        })
+      )
+    ];
+  };
+  return { cartFees, chargeLabels };
 }
 function useItemDiscount(item2) {
   const orderStore = useOrderStore();
@@ -8721,14 +8796,16 @@ const _hoisted_22 = {
   key: 0,
   class: "summary-savings"
 };
-const _hoisted_23 = ["disabled"];
-const _hoisted_24 = {
+const _hoisted_23 = { class: "summary-label" };
+const _hoisted_24 = { class: "summary-value" };
+const _hoisted_25 = ["disabled"];
+const _hoisted_26 = {
   key: 0,
   class: "clear-confirm-dialog"
 };
-const _hoisted_25 = { class: "confirm-title" };
-const _hoisted_26 = { class: "confirm-message" };
-const _hoisted_27 = { class: "confirm-actions" };
+const _hoisted_27 = { class: "confirm-title" };
+const _hoisted_28 = { class: "confirm-message" };
+const _hoisted_29 = { class: "confirm-actions" };
 const _sfc_main$8 = /* @__PURE__ */ defineComponent({
   __name: "MenooCart",
   emits: ["checkoutClicked"],
@@ -8736,6 +8813,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     const emit2 = __emit;
     const { cart: cart2, updateCartItemQuantity, clearCart } = useCart();
     const { formatPrice } = useFormatPrice();
+    const { cartFees } = useProductFees();
     const { lineDiscounts, totalSavings, discountedSubtotal, hasAnyDiscount } = useCartDiscounts();
     const restaurantStore = useRestaurantStore();
     const animatingItems = ref(/* @__PURE__ */ new Set());
@@ -8908,13 +8986,22 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                     ], 64))
                   ])
                 ]),
-                unref(hasAnyDiscount) ? (openBlock(), createElementBlock("div", _hoisted_22, toDisplayString(t("cart.discount.savings", { amount: unref(formatPrice)(unref(totalSavings)) })), 1)) : createCommentVNode("", true)
+                unref(hasAnyDiscount) ? (openBlock(), createElementBlock("div", _hoisted_22, toDisplayString(t("cart.discount.savings", { amount: unref(formatPrice)(unref(totalSavings)) })), 1)) : createCommentVNode("", true),
+                (openBlock(true), createElementBlock(Fragment, null, renderList(unref(cartFees), (fee) => {
+                  return openBlock(), createElementBlock("div", {
+                    key: fee.type,
+                    class: "summary-row"
+                  }, [
+                    createBaseVNode("span", _hoisted_23, toDisplayString(t(`${fee.type}.fee`)), 1),
+                    createBaseVNode("span", _hoisted_24, toDisplayString(unref(formatPrice)(fee.price)), 1)
+                  ]);
+                }), 128))
               ]),
               createBaseVNode("button", {
                 class: "checkout-btn",
                 disabled: !isRestaurantOpen.value,
                 onClick: handleCheckout
-              }, toDisplayString(t("cart.checkout")), 9, _hoisted_23)
+              }, toDisplayString(t("cart.checkout")), 9, _hoisted_25)
             ]))
           ]),
           _: 1
@@ -8934,10 +9021,10 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
                 appear: ""
               }, {
                 default: withCtx(() => [
-                  showClearConfirm.value ? (openBlock(), createElementBlock("div", _hoisted_24, [
-                    createBaseVNode("h3", _hoisted_25, toDisplayString(t("cart.clearConfirmTitle")), 1),
-                    createBaseVNode("p", _hoisted_26, toDisplayString(t("cart.clearConfirmMessage")), 1),
-                    createBaseVNode("div", _hoisted_27, [
+                  showClearConfirm.value ? (openBlock(), createElementBlock("div", _hoisted_26, [
+                    createBaseVNode("h3", _hoisted_27, toDisplayString(t("cart.clearConfirmTitle")), 1),
+                    createBaseVNode("p", _hoisted_28, toDisplayString(t("cart.clearConfirmMessage")), 1),
+                    createBaseVNode("div", _hoisted_29, [
                       createBaseVNode("button", {
                         class: "confirm-btn confirm-btn-cancel",
                         onClick: _cache[1] || (_cache[1] = ($event) => showClearConfirm.value = false)
@@ -8959,7 +9046,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _style_0$8 = "\n.cart-container[data-v-5dce5d12] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));\n  padding: var(--menoo-spacing-2, 16px);\n  position: sticky;\n  top: var(--menoo-cart-top, 0);\n  max-height: calc(100vh - var(--menoo-cart-top, 0) - 32px);\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n}\n.cart-container.cart-modal-open[data-v-5dce5d12] {\n  z-index: var(--menoo-z-modal, 1050);\n}\n.cart-header-row[data-v-5dce5d12] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  padding-bottom: var(--menoo-spacing-1, 8px);\n  border-bottom: 2px solid var(--menoo-border, #e0e0e0);\n}\n.cart-header[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-xl, 1.25rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin: 0;\n}\n.clear-cart-btn[data-v-5dce5d12] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 12px;\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-primary, #f0ac28);\n  background: transparent;\n  border: 1px solid var(--menoo-primary, #f0ac28);\n  border-radius: var(--menoo-radius-sm, 4px);\n  cursor: pointer;\n  transition: all 0.2s ease;\n  white-space: nowrap;\n}\n.clear-cart-btn[data-v-5dce5d12]:hover {\n  background: var(--menoo-primary-light, #fdf5e8);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.25);\n}\n.clear-cart-btn[data-v-5dce5d12]:active {\n  transform: translateY(0);\n}\n.clear-btn-enter-active[data-v-5dce5d12],\n.clear-btn-leave-active[data-v-5dce5d12] {\n  transition: all 0.25s ease;\n}\n.clear-btn-enter-from[data-v-5dce5d12],\n.clear-btn-leave-to[data-v-5dce5d12] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-empty[data-v-5dce5d12] {\n  text-align: center;\n  padding: var(--menoo-spacing-4, 32px) var(--menoo-spacing-2, 16px);\n  color: var(--menoo-text-secondary, #757575);\n}\n.cart-transition-enter-active[data-v-5dce5d12],\n.cart-transition-leave-active[data-v-5dce5d12] {\n  transition: all 0.3s ease;\n}\n.cart-transition-enter-from[data-v-5dce5d12],\n.cart-transition-leave-to[data-v-5dce5d12] {\n  opacity: 0;\n  transform: scale(0.95);\n}\n.cart-full[data-v-5dce5d12] {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n.cart-items[data-v-5dce5d12] {\n  flex: 1;\n  overflow-y: auto;\n  overflow-x: hidden;\n  margin-bottom: var(--menoo-spacing-2, 16px);\n}\n\n/* Cart item transitions */\n.cart-item-move[data-v-5dce5d12] {\n  transition: transform 0.2s ease;\n}\n.cart-item-enter-active[data-v-5dce5d12] {\n  transition: all 0.2s ease;\n}\n.cart-item-leave-active[data-v-5dce5d12] {\n  transition: all 0.2s ease;\n  position: absolute;\n  width: calc(100% - var(--menoo-spacing-2, 16px) * 2);\n}\n.cart-item-enter-from[data-v-5dce5d12] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-item-leave-to[data-v-5dce5d12] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-item[data-v-5dce5d12] {\n  display: flex;\n  gap: var(--menoo-spacing-2, 16px);\n  padding: var(--menoo-spacing-2, 16px);\n  border-bottom: 1px solid var(--menoo-border, #e0e0e0);\n  background: var(--menoo-surface, #ffffff);\n}\n.cart-item[data-v-5dce5d12]:last-child {\n  border-bottom: none;\n}\n.item-details[data-v-5dce5d12] {\n  flex: 1;\n  min-width: 0;\n}\n.item-name[data-v-5dce5d12] {\n  font-weight: var(--menoo-font-weight-medium, 500);\n  margin-bottom: 4px;\n}\n.item-options[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: 4px;\n}\n.item-note[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  font-style: italic;\n}\n.item-price[data-v-5dce5d12] {\n  font-weight: var(--menoo-font-weight-bold, 700);\n  color: var(--menoo-primary, #f0ac28);\n  margin-top: 4px;\n}\n.item-quantity[data-v-5dce5d12] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n}\n.qty-btn[data-v-5dce5d12] {\n  width: 28px;\n  height: 28px;\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  border-radius: var(--menoo-radius-sm, 4px);\n  background: white;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: all var(--menoo-transition-fast, 150ms);\n  font-size: 16px;\n  padding: 0;\n}\n.qty-btn[data-v-5dce5d12]:hover {\n  background: var(--menoo-hover, #f5f5f5);\n  transform: scale(1.1);\n}\n.qty-btn[data-v-5dce5d12]:active {\n  transform: scale(0.95);\n}\n.qty-value[data-v-5dce5d12] {\n  min-width: 24px;\n  text-align: center;\n  font-weight: var(--menoo-font-weight-medium, 500);\n  transition: all 0.3s ease;\n}\n.qty-value.qty-animate[data-v-5dce5d12] {\n  animation: qtyAnimation-5dce5d12 0.3s ease;\n}\n@keyframes qtyAnimation-5dce5d12 {\n0% {\n    transform: scale(1);\n    color: inherit;\n}\n50% {\n    transform: scale(1.3);\n    color: var(--menoo-primary, #f0ac28);\n    font-weight: var(--menoo-font-weight-bold, 700);\n}\n100% {\n    transform: scale(1);\n    color: inherit;\n}\n}\n.cart-summary[data-v-5dce5d12] {\n  border-top: 2px solid var(--menoo-border, #e0e0e0);\n  padding-top: var(--menoo-spacing-2, 16px);\n}\n.summary-row[data-v-5dce5d12] {\n  display: flex;\n  justify-content: space-between;\n  margin-bottom: var(--menoo-spacing-1, 8px);\n  font-size: var(--menoo-font-size-md, 1rem);\n}\n.summary-label[data-v-5dce5d12] {\n  color: var(--menoo-text-secondary, #757575);\n}\n.summary-value[data-v-5dce5d12] {\n  font-weight: var(--menoo-font-weight-medium, 500);\n}\n.item-price__original[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-regular, 400);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n  margin-left: 6px;\n}\n.summary-value__discounted[data-v-5dce5d12] {\n  color: var(--menoo-primary, #f0ac28);\n  font-weight: var(--menoo-font-weight-bold, 700);\n}\n.summary-value__original[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n  margin-left: 6px;\n}\n.summary-savings[data-v-5dce5d12] {\n  display: flex;\n  justify-content: flex-end;\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-success, #388e3c);\n  margin-top: 4px;\n}\n.summary-total[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin-top: var(--menoo-spacing-1, 8px);\n  padding-top: var(--menoo-spacing-1, 8px);\n  border-top: 1px solid var(--menoo-border, #e0e0e0);\n}\n.summary-total .summary-value[data-v-5dce5d12] {\n  color: var(--menoo-primary, #f0ac28);\n}\n.checkout-btn[data-v-5dce5d12] {\n  width: 100%;\n  padding: var(--menoo-spacing-2, 16px);\n  margin-top: var(--menoo-spacing-2, 16px);\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n  border: none;\n  border-radius: var(--menoo-radius-md, 8px);\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  cursor: pointer;\n  transition: all 0.3s ease;\n}\n.checkout-btn[data-v-5dce5d12]:hover:not(:disabled) {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-2px);\n  box-shadow: 0 4px 12px rgba(240, 172, 40, 0.4);\n}\n.checkout-btn[data-v-5dce5d12]:active:not(:disabled) {\n  transform: translateY(0);\n  box-shadow: 0 2px 4px rgba(240, 172, 40, 0.3);\n}\n.checkout-btn[data-v-5dce5d12]:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n  background: var(--menoo-text-secondary, #757575);\n}\n.delivery-hint[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  color: var(--menoo-success, #388e3c);\n  margin-top: 4px;\n}\n\n/* Clear cart confirmation modal */\n.clear-confirm-overlay[data-v-5dce5d12] {\n  position: fixed;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.5);\n  z-index: 9999;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: var(--menoo-spacing-2, 16px);\n}\n.clear-confirm-dialog[data-v-5dce5d12] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  padding: var(--menoo-spacing-3, 24px);\n  max-width: 360px;\n  width: 100%;\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);\n}\n.confirm-title[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin: 0 0 var(--menoo-spacing-1, 8px);\n  color: var(--menoo-text-primary, #212121);\n}\n.confirm-message[data-v-5dce5d12] {\n  font-size: var(--menoo-font-size-md, 1rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin: 0 0 var(--menoo-spacing-3, 24px);\n  line-height: 1.5;\n}\n.confirm-actions[data-v-5dce5d12] {\n  display: flex;\n  gap: var(--menoo-spacing-1, 8px);\n  justify-content: flex-end;\n}\n.confirm-btn[data-v-5dce5d12] {\n  padding: 8px 20px;\n  border-radius: var(--menoo-radius-sm, 4px);\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  cursor: pointer;\n  transition: all 0.2s ease;\n  border: none;\n}\n.confirm-btn-cancel[data-v-5dce5d12] {\n  background: transparent;\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  color: var(--menoo-text-primary, #212121);\n}\n.confirm-btn-cancel[data-v-5dce5d12]:hover {\n  background: var(--menoo-hover, #f5f5f5);\n}\n.confirm-btn-confirm[data-v-5dce5d12] {\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n}\n.confirm-btn-confirm[data-v-5dce5d12]:hover {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.4);\n}\n.confirm-btn-confirm[data-v-5dce5d12]:active {\n  transform: translateY(0);\n}\n\n/* Confirm modal transitions */\n.confirm-fade-enter-active[data-v-5dce5d12],\n.confirm-fade-leave-active[data-v-5dce5d12] {\n  transition: opacity 0.25s ease;\n}\n.confirm-fade-enter-from[data-v-5dce5d12],\n.confirm-fade-leave-to[data-v-5dce5d12] {\n  opacity: 0;\n}\n.confirm-slide-enter-active[data-v-5dce5d12] {\n  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.confirm-slide-leave-active[data-v-5dce5d12] {\n  transition: all 0.2s ease;\n}\n.confirm-slide-enter-from[data-v-5dce5d12] {\n  opacity: 0;\n  transform: translateY(20px) scale(0.95);\n}\n.confirm-slide-leave-to[data-v-5dce5d12] {\n  opacity: 0;\n  transform: translateY(-10px) scale(0.95);\n}\n@media (max-width: 768px) {\n.cart-container[data-v-5dce5d12] {\n    position: static;\n    max-height: none;\n}\n.clear-confirm-dialog[data-v-5dce5d12] {\n    max-width: none;\n    width: 90%;\n}\n}\n";
+const _style_0$8 = "\n.cart-container[data-v-a5628277] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));\n  padding: var(--menoo-spacing-2, 16px);\n  position: sticky;\n  top: var(--menoo-cart-top, 0);\n  max-height: calc(100vh - var(--menoo-cart-top, 0) - 32px);\n  display: flex;\n  flex-direction: column;\n  overflow: hidden;\n}\n.cart-container.cart-modal-open[data-v-a5628277] {\n  z-index: var(--menoo-z-modal, 1050);\n}\n.cart-header-row[data-v-a5628277] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  padding-bottom: var(--menoo-spacing-1, 8px);\n  border-bottom: 2px solid var(--menoo-border, #e0e0e0);\n}\n.cart-header[data-v-a5628277] {\n  font-size: var(--menoo-font-size-xl, 1.25rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin: 0;\n}\n.clear-cart-btn[data-v-a5628277] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 12px;\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-primary, #f0ac28);\n  background: transparent;\n  border: 1px solid var(--menoo-primary, #f0ac28);\n  border-radius: var(--menoo-radius-sm, 4px);\n  cursor: pointer;\n  transition: all 0.2s ease;\n  white-space: nowrap;\n}\n.clear-cart-btn[data-v-a5628277]:hover {\n  background: var(--menoo-primary-light, #fdf5e8);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.25);\n}\n.clear-cart-btn[data-v-a5628277]:active {\n  transform: translateY(0);\n}\n.clear-btn-enter-active[data-v-a5628277],\n.clear-btn-leave-active[data-v-a5628277] {\n  transition: all 0.25s ease;\n}\n.clear-btn-enter-from[data-v-a5628277],\n.clear-btn-leave-to[data-v-a5628277] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-empty[data-v-a5628277] {\n  text-align: center;\n  padding: var(--menoo-spacing-4, 32px) var(--menoo-spacing-2, 16px);\n  color: var(--menoo-text-secondary, #757575);\n}\n.cart-transition-enter-active[data-v-a5628277],\n.cart-transition-leave-active[data-v-a5628277] {\n  transition: all 0.3s ease;\n}\n.cart-transition-enter-from[data-v-a5628277],\n.cart-transition-leave-to[data-v-a5628277] {\n  opacity: 0;\n  transform: scale(0.95);\n}\n.cart-full[data-v-a5628277] {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n  min-height: 0;\n}\n.cart-items[data-v-a5628277] {\n  flex: 1;\n  overflow-y: auto;\n  overflow-x: hidden;\n  margin-bottom: var(--menoo-spacing-2, 16px);\n}\n\n/* Cart item transitions */\n.cart-item-move[data-v-a5628277] {\n  transition: transform 0.2s ease;\n}\n.cart-item-enter-active[data-v-a5628277] {\n  transition: all 0.2s ease;\n}\n.cart-item-leave-active[data-v-a5628277] {\n  transition: all 0.2s ease;\n  position: absolute;\n  width: calc(100% - var(--menoo-spacing-2, 16px) * 2);\n}\n.cart-item-enter-from[data-v-a5628277] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-item-leave-to[data-v-a5628277] {\n  opacity: 0;\n  transform: scale(0.8);\n}\n.cart-item[data-v-a5628277] {\n  display: flex;\n  gap: var(--menoo-spacing-2, 16px);\n  padding: var(--menoo-spacing-2, 16px);\n  border-bottom: 1px solid var(--menoo-border, #e0e0e0);\n  background: var(--menoo-surface, #ffffff);\n}\n.cart-item[data-v-a5628277]:last-child {\n  border-bottom: none;\n}\n.item-details[data-v-a5628277] {\n  flex: 1;\n  min-width: 0;\n}\n.item-name[data-v-a5628277] {\n  font-weight: var(--menoo-font-weight-medium, 500);\n  margin-bottom: 4px;\n}\n.item-options[data-v-a5628277] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: 4px;\n}\n.item-note[data-v-a5628277] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  font-style: italic;\n}\n.item-price[data-v-a5628277] {\n  font-weight: var(--menoo-font-weight-bold, 700);\n  color: var(--menoo-primary, #f0ac28);\n  margin-top: 4px;\n}\n.item-quantity[data-v-a5628277] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n}\n.qty-btn[data-v-a5628277] {\n  width: 28px;\n  height: 28px;\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  border-radius: var(--menoo-radius-sm, 4px);\n  background: white;\n  cursor: pointer;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transition: all var(--menoo-transition-fast, 150ms);\n  font-size: 16px;\n  padding: 0;\n}\n.qty-btn[data-v-a5628277]:hover {\n  background: var(--menoo-hover, #f5f5f5);\n  transform: scale(1.1);\n}\n.qty-btn[data-v-a5628277]:active {\n  transform: scale(0.95);\n}\n.qty-value[data-v-a5628277] {\n  min-width: 24px;\n  text-align: center;\n  font-weight: var(--menoo-font-weight-medium, 500);\n  transition: all 0.3s ease;\n}\n.qty-value.qty-animate[data-v-a5628277] {\n  animation: qtyAnimation-a5628277 0.3s ease;\n}\n@keyframes qtyAnimation-a5628277 {\n0% {\n    transform: scale(1);\n    color: inherit;\n}\n50% {\n    transform: scale(1.3);\n    color: var(--menoo-primary, #f0ac28);\n    font-weight: var(--menoo-font-weight-bold, 700);\n}\n100% {\n    transform: scale(1);\n    color: inherit;\n}\n}\n.cart-summary[data-v-a5628277] {\n  border-top: 2px solid var(--menoo-border, #e0e0e0);\n  padding-top: var(--menoo-spacing-2, 16px);\n}\n.summary-row[data-v-a5628277] {\n  display: flex;\n  justify-content: space-between;\n  margin-bottom: var(--menoo-spacing-1, 8px);\n  font-size: var(--menoo-font-size-md, 1rem);\n}\n.summary-label[data-v-a5628277] {\n  color: var(--menoo-text-secondary, #757575);\n}\n.summary-value[data-v-a5628277] {\n  font-weight: var(--menoo-font-weight-medium, 500);\n}\n.item-price__original[data-v-a5628277] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-regular, 400);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n  margin-left: 6px;\n}\n.summary-value__discounted[data-v-a5628277] {\n  color: var(--menoo-primary, #f0ac28);\n  font-weight: var(--menoo-font-weight-bold, 700);\n}\n.summary-value__original[data-v-a5628277] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n  margin-left: 6px;\n}\n.summary-savings[data-v-a5628277] {\n  display: flex;\n  justify-content: flex-end;\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-success, #388e3c);\n  margin-top: 4px;\n}\n.summary-total[data-v-a5628277] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin-top: var(--menoo-spacing-1, 8px);\n  padding-top: var(--menoo-spacing-1, 8px);\n  border-top: 1px solid var(--menoo-border, #e0e0e0);\n}\n.summary-total .summary-value[data-v-a5628277] {\n  color: var(--menoo-primary, #f0ac28);\n}\n.checkout-btn[data-v-a5628277] {\n  width: 100%;\n  padding: var(--menoo-spacing-2, 16px);\n  margin-top: var(--menoo-spacing-2, 16px);\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n  border: none;\n  border-radius: var(--menoo-radius-md, 8px);\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  cursor: pointer;\n  transition: all 0.3s ease;\n}\n.checkout-btn[data-v-a5628277]:hover:not(:disabled) {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-2px);\n  box-shadow: 0 4px 12px rgba(240, 172, 40, 0.4);\n}\n.checkout-btn[data-v-a5628277]:active:not(:disabled) {\n  transform: translateY(0);\n  box-shadow: 0 2px 4px rgba(240, 172, 40, 0.3);\n}\n.checkout-btn[data-v-a5628277]:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n  background: var(--menoo-text-secondary, #757575);\n}\n.delivery-hint[data-v-a5628277] {\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  color: var(--menoo-success, #388e3c);\n  margin-top: 4px;\n}\n\n/* Clear cart confirmation modal */\n.clear-confirm-overlay[data-v-a5628277] {\n  position: fixed;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.5);\n  z-index: 9999;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: var(--menoo-spacing-2, 16px);\n}\n.clear-confirm-dialog[data-v-a5628277] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  padding: var(--menoo-spacing-3, 24px);\n  max-width: 360px;\n  width: 100%;\n  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);\n}\n.confirm-title[data-v-a5628277] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin: 0 0 var(--menoo-spacing-1, 8px);\n  color: var(--menoo-text-primary, #212121);\n}\n.confirm-message[data-v-a5628277] {\n  font-size: var(--menoo-font-size-md, 1rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin: 0 0 var(--menoo-spacing-3, 24px);\n  line-height: 1.5;\n}\n.confirm-actions[data-v-a5628277] {\n  display: flex;\n  gap: var(--menoo-spacing-1, 8px);\n  justify-content: flex-end;\n}\n.confirm-btn[data-v-a5628277] {\n  padding: 8px 20px;\n  border-radius: var(--menoo-radius-sm, 4px);\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  cursor: pointer;\n  transition: all 0.2s ease;\n  border: none;\n}\n.confirm-btn-cancel[data-v-a5628277] {\n  background: transparent;\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  color: var(--menoo-text-primary, #212121);\n}\n.confirm-btn-cancel[data-v-a5628277]:hover {\n  background: var(--menoo-hover, #f5f5f5);\n}\n.confirm-btn-confirm[data-v-a5628277] {\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n}\n.confirm-btn-confirm[data-v-a5628277]:hover {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.4);\n}\n.confirm-btn-confirm[data-v-a5628277]:active {\n  transform: translateY(0);\n}\n\n/* Confirm modal transitions */\n.confirm-fade-enter-active[data-v-a5628277],\n.confirm-fade-leave-active[data-v-a5628277] {\n  transition: opacity 0.25s ease;\n}\n.confirm-fade-enter-from[data-v-a5628277],\n.confirm-fade-leave-to[data-v-a5628277] {\n  opacity: 0;\n}\n.confirm-slide-enter-active[data-v-a5628277] {\n  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);\n}\n.confirm-slide-leave-active[data-v-a5628277] {\n  transition: all 0.2s ease;\n}\n.confirm-slide-enter-from[data-v-a5628277] {\n  opacity: 0;\n  transform: translateY(20px) scale(0.95);\n}\n.confirm-slide-leave-to[data-v-a5628277] {\n  opacity: 0;\n  transform: translateY(-10px) scale(0.95);\n}\n@media (max-width: 768px) {\n.cart-container[data-v-a5628277] {\n    position: static;\n    max-height: none;\n}\n.clear-confirm-dialog[data-v-a5628277] {\n    max-width: none;\n    width: 90%;\n}\n}\n";
 const _export_sfc = (sfc, props) => {
   const target = sfc.__vccOpts || sfc;
   for (const [key, val] of props) {
@@ -8967,7 +9054,7 @@ const _export_sfc = (sfc, props) => {
   }
   return target;
 };
-const MenooCart = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["styles", [_style_0$8]], ["__scopeId", "data-v-5dce5d12"]]);
+const MenooCart = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["styles", [_style_0$8]], ["__scopeId", "data-v-a5628277"]]);
 const delta = 2.5;
 const VueHorizontal = /* @__PURE__ */ defineComponent({
   name: "VueHorizontal",
@@ -9674,6 +9761,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
     });
     const emit2 = __emit;
     const { formatPrice } = useFormatPrice();
+    const { chargeLabels } = useProductFees();
     const { t } = i18n.global;
     const selections = ref(/* @__PURE__ */ new Map());
     const handleSingleSelection = (option, choiceId) => {
@@ -9741,7 +9829,13 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                     class: "choice-radio"
                   }, null, 40, _hoisted_8$2),
                   createBaseVNode("span", _hoisted_9$2, toDisplayString(choice.name), 1),
-                  choice.price !== 0 ? (openBlock(), createElementBlock("span", _hoisted_10$2, toDisplayString(choice.price > 0 ? "+" : "") + toDisplayString(unref(formatPrice)(choice.price)), 1)) : createCommentVNode("", true)
+                  choice.price !== 0 ? (openBlock(), createElementBlock("span", _hoisted_10$2, toDisplayString(choice.price > 0 ? "+" : "") + toDisplayString(unref(formatPrice)(choice.price)), 1)) : createCommentVNode("", true),
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(unref(chargeLabels)({ fees: choice.fees }), (label) => {
+                    return openBlock(), createElementBlock("span", {
+                      key: label,
+                      class: "choice-deposit"
+                    }, toDisplayString(label), 1);
+                  }), 128))
                 ]);
               }), 128))
             ])) : (openBlock(), createElementBlock("div", _hoisted_11$2, [
@@ -9757,7 +9851,13 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
                     class: "choice-checkbox"
                   }, null, 40, _hoisted_12$1),
                   createBaseVNode("span", _hoisted_13$1, toDisplayString(choice.name), 1),
-                  choice.price !== 0 ? (openBlock(), createElementBlock("span", _hoisted_14$1, toDisplayString(choice.price > 0 ? "+" : "") + toDisplayString(unref(formatPrice)(choice.price)), 1)) : createCommentVNode("", true)
+                  choice.price !== 0 ? (openBlock(), createElementBlock("span", _hoisted_14$1, toDisplayString(choice.price > 0 ? "+" : "") + toDisplayString(unref(formatPrice)(choice.price)), 1)) : createCommentVNode("", true),
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(unref(chargeLabels)({ fees: choice.fees }), (label) => {
+                    return openBlock(), createElementBlock("span", {
+                      key: label,
+                      class: "choice-deposit"
+                    }, toDisplayString(label), 1);
+                  }), 128))
                 ]);
               }), 128))
             ]))
@@ -9767,8 +9867,8 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _style_0$6 = "\n.options-container[data-v-fdad1253] {\n  margin-top: var(--menoo-spacing-3, 24px);\n  border-top: 1px solid var(--menoo-border, #e0e0e0);\n  padding-top: var(--menoo-spacing-3, 24px);\n}\n.option-group[data-v-fdad1253] {\n  margin-bottom: var(--menoo-spacing-4, 32px);\n}\n.option-group[data-v-fdad1253]:last-child {\n  margin-bottom: 0;\n}\n.option-header[data-v-fdad1253] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n  margin-bottom: var(--menoo-spacing-1, 8px);\n}\n.option-title[data-v-fdad1253] {\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-text-primary, #212121);\n}\n.option-required[data-v-fdad1253] {\n  padding: 2px 8px;\n  background: #fff2d7;\n  color: var(--menoo-primary, #f0ac28);\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  border-radius: var(--menoo-radius-sm, 4px);\n  text-transform: uppercase;\n}\n.option-optional[data-v-fdad1253] {\n  padding: 2px 8px;\n  background: var(--menoo-surface-variant, #f5f5f5);\n  color: var(--menoo-text-secondary, #757575);\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  border-radius: var(--menoo-radius-sm, 4px);\n}\n.option-subtitle[data-v-fdad1253] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n}\n.option-choices[data-v-fdad1253] {\n  display: flex;\n  flex-direction: column;\n  gap: var(--menoo-spacing-2, 16px);\n}\n.choice-item[data-v-fdad1253] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-2, 16px);\n  padding: var(--menoo-spacing-2, 16px);\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  border-radius: var(--menoo-radius-md, 8px);\n  cursor: pointer;\n  transition: all 0.2s;\n}\n.choice-item[data-v-fdad1253]:hover {\n  border-color: var(--menoo-primary, #f0ac28);\n  background: var(--menoo-surface-variant, #f5f5f5);\n}\n.choice-radio[data-v-fdad1253],\n.choice-checkbox[data-v-fdad1253] {\n  width: 20px;\n  height: 20px;\n  cursor: pointer;\n  accent-color: var(--menoo-primary, #f0ac28);\n}\n.choice-label[data-v-fdad1253] {\n  flex: 1;\n  font-size: var(--menoo-font-size-md, 1rem);\n  color: var(--menoo-text-primary, #212121);\n}\n.choice-price[data-v-fdad1253] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-primary, #f0ac28);\n}\n\n/* Checked state styling */\n.choice-item[data-v-fdad1253]:has(input:checked) {\n  border-color: var(--menoo-primary, #f0ac28);\n  background: #fff8e6;\n}\n@media (max-width: 768px) {\n.option-header[data-v-fdad1253] {\n    flex-wrap: wrap;\n}\n.choice-item[data-v-fdad1253] {\n    padding: var(--menoo-spacing-1, 8px) var(--menoo-spacing-2, 16px);\n}\n}\n";
-const MenooItemOptions = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["styles", [_style_0$6]], ["__scopeId", "data-v-fdad1253"]]);
+const _style_0$6 = "\n.options-container[data-v-1ee2b8e9] {\n  margin-top: var(--menoo-spacing-3, 24px);\n  border-top: 1px solid var(--menoo-border, #e0e0e0);\n  padding-top: var(--menoo-spacing-3, 24px);\n}\n.option-group[data-v-1ee2b8e9] {\n  margin-bottom: var(--menoo-spacing-4, 32px);\n}\n.option-group[data-v-1ee2b8e9]:last-child {\n  margin-bottom: 0;\n}\n.option-header[data-v-1ee2b8e9] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n  margin-bottom: var(--menoo-spacing-1, 8px);\n}\n.option-title[data-v-1ee2b8e9] {\n  font-size: var(--menoo-font-size-md, 1rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-text-primary, #212121);\n}\n.option-required[data-v-1ee2b8e9] {\n  padding: 2px 8px;\n  background: #fff2d7;\n  color: var(--menoo-primary, #f0ac28);\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  border-radius: var(--menoo-radius-sm, 4px);\n  text-transform: uppercase;\n}\n.option-optional[data-v-1ee2b8e9] {\n  padding: 2px 8px;\n  background: var(--menoo-surface-variant, #f5f5f5);\n  color: var(--menoo-text-secondary, #757575);\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  border-radius: var(--menoo-radius-sm, 4px);\n}\n.option-subtitle[data-v-1ee2b8e9] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n}\n.option-choices[data-v-1ee2b8e9] {\n  display: flex;\n  flex-direction: column;\n  gap: var(--menoo-spacing-2, 16px);\n}\n.choice-item[data-v-1ee2b8e9] {\n  display: flex;\n  align-items: center;\n  gap: var(--menoo-spacing-2, 16px);\n  padding: var(--menoo-spacing-2, 16px);\n  border: 1px solid var(--menoo-border, #e0e0e0);\n  border-radius: var(--menoo-radius-md, 8px);\n  cursor: pointer;\n  transition: all 0.2s;\n}\n.choice-item[data-v-1ee2b8e9]:hover {\n  border-color: var(--menoo-primary, #f0ac28);\n  background: var(--menoo-surface-variant, #f5f5f5);\n}\n.choice-radio[data-v-1ee2b8e9],\n.choice-checkbox[data-v-1ee2b8e9] {\n  width: 20px;\n  height: 20px;\n  cursor: pointer;\n  accent-color: var(--menoo-primary, #f0ac28);\n}\n.choice-label[data-v-1ee2b8e9] {\n  flex: 1;\n  font-size: var(--menoo-font-size-md, 1rem);\n  color: var(--menoo-text-primary, #212121);\n}\n.choice-deposit[data-v-1ee2b8e9] {\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  color: var(--menoo-text-secondary, #757575);\n  white-space: nowrap;\n}\n.choice-price[data-v-1ee2b8e9] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  color: var(--menoo-primary, #f0ac28);\n}\n\n/* Checked state styling */\n.choice-item[data-v-1ee2b8e9]:has(input:checked) {\n  border-color: var(--menoo-primary, #f0ac28);\n  background: #fff8e6;\n}\n@media (max-width: 768px) {\n.option-header[data-v-1ee2b8e9] {\n    flex-wrap: wrap;\n}\n.choice-item[data-v-1ee2b8e9] {\n    padding: var(--menoo-spacing-1, 8px) var(--menoo-spacing-2, 16px);\n}\n}\n";
+const MenooItemOptions = /* @__PURE__ */ _export_sfc(_sfc_main$6, [["styles", [_style_0$6]], ["__scopeId", "data-v-1ee2b8e9"]]);
 const _hoisted_1$5 = { class: "menoo-price" };
 const _hoisted_2$5 = { class: "menoo-price__main" };
 const _hoisted_3$5 = {
@@ -9787,6 +9887,8 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
   setup(__props) {
     const props = __props;
     const { formatPrice } = useFormatPrice();
+    const { chargeLabels } = useProductFees();
+    const charges = computed(() => chargeLabels(props.item));
     const { discountedUnitPrice, badgeLabel } = useItemDiscount(() => props.item);
     const mainPriceLabel = computed(
       () => formatPrice(discountedUnitPrice.value ?? props.item.price)
@@ -9795,13 +9897,19 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("span", _hoisted_1$5, [
         createBaseVNode("span", _hoisted_2$5, toDisplayString(mainPriceLabel.value), 1),
         unref(discountedUnitPrice) !== null ? (openBlock(), createElementBlock("span", _hoisted_3$5, toDisplayString(unref(formatPrice)(__props.item.price)), 1)) : createCommentVNode("", true),
-        unref(badgeLabel) ? (openBlock(), createElementBlock("span", _hoisted_4$4, toDisplayString(unref(badgeLabel)), 1)) : createCommentVNode("", true)
+        unref(badgeLabel) ? (openBlock(), createElementBlock("span", _hoisted_4$4, toDisplayString(unref(badgeLabel)), 1)) : createCommentVNode("", true),
+        (openBlock(true), createElementBlock(Fragment, null, renderList(charges.value, (label) => {
+          return openBlock(), createElementBlock("span", {
+            key: label,
+            class: "menoo-price__deposit"
+          }, toDisplayString(label), 1);
+        }), 128))
       ]);
     };
   }
 });
-const _style_0$5 = "\n.menoo-price[data-v-9e4b1224] {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n  flex-wrap: wrap;\n}\n.menoo-price__main[data-v-9e4b1224] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  color: var(--menoo-primary, #f0ac28);\n}\n.menoo-price__original[data-v-9e4b1224] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n}\n.menoo-price__badge[data-v-9e4b1224] {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 6px;\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  line-height: 1.4;\n  color: #ffffff;\n  background: var(--menoo-primary, #f0ac28);\n  border-radius: var(--menoo-radius-sm, 4px);\n  white-space: nowrap;\n}\n";
-const MenooItemPrice = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["styles", [_style_0$5]], ["__scopeId", "data-v-9e4b1224"]]);
+const _style_0$5 = "\n.menoo-price[data-v-18081c02] {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--menoo-spacing-1, 8px);\n  flex-wrap: wrap;\n}\n.menoo-price__main[data-v-18081c02] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  color: var(--menoo-primary, #f0ac28);\n}\n.menoo-price__original[data-v-18081c02] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  text-decoration: line-through;\n}\n.menoo-price__deposit[data-v-18081c02] {\n  flex-basis: 100%;\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  color: var(--menoo-text-secondary, #757575);\n}\n.menoo-price__badge[data-v-18081c02] {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 6px;\n  font-size: var(--menoo-font-size-xs, 0.75rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  line-height: 1.4;\n  color: #ffffff;\n  background: var(--menoo-primary, #f0ac28);\n  border-radius: var(--menoo-radius-sm, 4px);\n  white-space: nowrap;\n}\n";
+const MenooItemPrice = /* @__PURE__ */ _export_sfc(_sfc_main$5, [["styles", [_style_0$5]], ["__scopeId", "data-v-18081c02"]]);
 const _hoisted_1$4 = {
   key: 0,
   class: "dialog-container"
@@ -10111,10 +10219,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
       }
     });
     const handleItemClick = (item2) => {
-      if (item2.available !== false) {
-        selectedItem.value = item2;
-        showDialog.value = true;
-      }
+      selectedItem.value = item2;
+      showDialog.value = true;
     };
     const handleQuickAdd = (item2, event) => {
       console.log("[MenooItemGrid] handleQuickAdd called", event);
@@ -10192,13 +10298,12 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
           }, [
             createBaseVNode("h2", _hoisted_3$3, toDisplayString(category.name), 1),
             createBaseVNode("div", _hoisted_4$2, [
-              (openBlock(true), createElementBlock(Fragment, null, renderList(category.items.filter((i) => i.available !== false), (item2) => {
+              (openBlock(true), createElementBlock(Fragment, null, renderList(category.items.filter(
+                (i) => i.availableDelivery !== false
+              ), (item2) => {
                 return openBlock(), createElementBlock("div", {
                   key: item2._id,
-                  class: normalizeClass([
-                    "item-card",
-                    { "item-unavailable": item2.available === false }
-                  ]),
+                  class: "item-card",
                   onClick: ($event) => handleItemClick(item2)
                 }, [
                   item2.images && item2.images.length > 0 ? (openBlock(), createElementBlock("img", {
@@ -10213,14 +10318,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                     item2.description ? (openBlock(), createElementBlock("p", _hoisted_9, toDisplayString(item2.description), 1)) : createCommentVNode("", true),
                     createBaseVNode("div", _hoisted_10, [
                       createVNode(MenooItemPrice, { item: item2 }, null, 8, ["item"]),
-                      item2.available !== false ? (openBlock(), createElementBlock("button", {
-                        key: 0,
+                      createBaseVNode("button", {
                         class: "item-add-btn",
                         onClick: withModifiers(($event) => handleQuickAdd(item2, $event), ["stop"])
-                      }, toDisplayString(t("cart.add")), 9, _hoisted_11)) : createCommentVNode("", true)
+                      }, toDisplayString(t("cart.add")), 9, _hoisted_11)
                     ])
                   ])
-                ], 10, _hoisted_5$1);
+                ], 8, _hoisted_5$1);
               }), 128))
             ])
           ], 8, _hoisted_2$3);
@@ -10235,8 +10339,8 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _style_0$3 = '\n.item-grid[data-v-e5896394] {\n  min-height: 400px;\n}\n.category-section[data-v-e5896394] {\n  margin-bottom: var(--menoo-spacing-4, 32px);\n}\n.category-header[data-v-e5896394] {\n  font-size: var(--menoo-font-size-xl, 1.25rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  color: var(--menoo-text-primary, #212121);\n  padding-bottom: var(--menoo-spacing-1, 8px);\n  border-bottom: 2px solid var(--menoo-border, #e0e0e0);\n  margin-top: 0;\n}\n.items-grid[data-v-e5896394] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));\n  gap: var(--menoo-spacing-2, 16px);\n}\n.item-card[data-v-e5896394] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));\n  overflow: hidden;\n  cursor: pointer;\n  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\n  display: flex;\n  flex-direction: column;\n  min-height: 200px;\n}\n.item-card[data-v-e5896394]:hover {\n  box-shadow: var(--menoo-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));\n  transform: translateY(-4px) scale(1.02);\n}\n.item-image[data-v-e5896394] {\n  width: 100%;\n  height: 180px;\n  object-fit: cover;\n  background: var(--menoo-background, #f5f5f5);\n  transition: transform 0.3s ease;\n}\n.item-card:hover .item-image[data-v-e5896394] {\n  transform: scale(1.05);\n}\n.item-content[data-v-e5896394] {\n  padding: var(--menoo-spacing-2, 16px);\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.item-name[data-v-e5896394] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  margin-bottom: var(--menoo-spacing-1, 8px);\n  color: var(--menoo-text-primary, #212121);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  margin-top: 0;\n}\n.item-description[data-v-e5896394] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  flex: 1;\n  margin-top: 0;\n}\n.item-footer[data-v-e5896394] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-top: auto;\n}\n.item-add-btn[data-v-e5896394] {\n  padding: 6px 16px;\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n  border: none;\n  border-radius: var(--menoo-radius-md, 8px);\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  cursor: pointer;\n  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\n  position: relative;\n  overflow: hidden;\n}\n.item-add-btn[data-v-e5896394]::after {\n  content: "";\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 0;\n  height: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.5);\n  transform: translate(-50%, -50%);\n  transition: width 0.6s, height 0.6s;\n}\n.item-add-btn[data-v-e5896394]:active::after {\n  width: 300px;\n  height: 300px;\n}\n.item-add-btn[data-v-e5896394]:hover {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.3);\n}\n.item-add-btn[data-v-e5896394]:active {\n  transform: translateY(0);\n}\n.item-add-btn--success[data-v-e5896394] {\n  animation: add-to-cart-success-e5896394 0.6s ease;\n}\n@keyframes add-to-cart-success-e5896394 {\n0% {\n    transform: scale(1);\n}\n25% {\n    transform: scale(0.95);\n}\n50% {\n    transform: scale(1.05);\n    background: var(--menoo-success, #ffbe3b);\n}\n75% {\n    transform: scale(1);\n    background: var(--menoo-success, #ffbe3b);\n}\n100% {\n    transform: scale(1);\n    background: var(--menoo-primary, #f0ac28);\n}\n}\n.no-items[data-v-e5896394] {\n  text-align: center;\n  padding: var(--menoo-spacing-4, 32px);\n  color: var(--menoo-text-secondary, #757575);\n}\n.item-unavailable[data-v-e5896394] {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n.item-unavailable[data-v-e5896394]:hover {\n  transform: none;\n  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));\n}\n@media (max-width: 768px) {\n.items-grid[data-v-e5896394] {\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n}\n.item-image[data-v-e5896394] {\n    height: 140px;\n}\n.item-name[data-v-e5896394] {\n    font-size: var(--menoo-font-size-md, 1rem);\n}\n.item-description[data-v-e5896394] {\n    font-size: var(--menoo-font-size-xs, 0.75rem);\n}\n.item-content[data-v-e5896394] {\n    padding: var(--menoo-spacing-1, 8px);\n}\n.item-footer[data-v-e5896394] {\n    flex-direction: column;\n    gap: 8px;\n    align-items: stretch;\n}\n.item-add-btn[data-v-e5896394] {\n    width: 100%;\n    padding: 8px 12px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n}\n';
-const MenooItemGrid = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["styles", [_style_0$3]], ["__scopeId", "data-v-e5896394"]]);
+const _style_0$3 = '\n.item-grid[data-v-49897e3c] {\n  min-height: 400px;\n}\n.category-section[data-v-49897e3c] {\n  margin-bottom: var(--menoo-spacing-4, 32px);\n}\n.category-header[data-v-49897e3c] {\n  font-size: var(--menoo-font-size-xl, 1.25rem);\n  font-weight: var(--menoo-font-weight-bold, 700);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  color: var(--menoo-text-primary, #212121);\n  padding-bottom: var(--menoo-spacing-1, 8px);\n  border-bottom: 2px solid var(--menoo-border, #e0e0e0);\n  margin-top: 0;\n}\n.items-grid[data-v-49897e3c] {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));\n  gap: var(--menoo-spacing-2, 16px);\n}\n.item-card[data-v-49897e3c] {\n  background: var(--menoo-surface, #ffffff);\n  border-radius: var(--menoo-radius-md, 8px);\n  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));\n  overflow: hidden;\n  cursor: pointer;\n  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\n  display: flex;\n  flex-direction: column;\n  min-height: 200px;\n}\n.item-card[data-v-49897e3c]:hover {\n  box-shadow: var(--menoo-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.15));\n  transform: translateY(-4px) scale(1.02);\n}\n.item-image[data-v-49897e3c] {\n  width: 100%;\n  height: 180px;\n  object-fit: cover;\n  background: var(--menoo-background, #f5f5f5);\n  transition: transform 0.3s ease;\n}\n.item-card:hover .item-image[data-v-49897e3c] {\n  transform: scale(1.05);\n}\n.item-content[data-v-49897e3c] {\n  padding: var(--menoo-spacing-2, 16px);\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.item-name[data-v-49897e3c] {\n  font-size: var(--menoo-font-size-lg, 1.125rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  margin-bottom: var(--menoo-spacing-1, 8px);\n  color: var(--menoo-text-primary, #212121);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  margin-top: 0;\n}\n.item-description[data-v-49897e3c] {\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  color: var(--menoo-text-secondary, #757575);\n  margin-bottom: var(--menoo-spacing-2, 16px);\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n  flex: 1;\n  margin-top: 0;\n}\n.item-footer[data-v-49897e3c] {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-top: auto;\n}\n.item-add-btn[data-v-49897e3c] {\n  padding: 6px 16px;\n  background: var(--menoo-primary, #f0ac28);\n  color: white;\n  border: none;\n  border-radius: var(--menoo-radius-md, 8px);\n  font-size: var(--menoo-font-size-sm, 0.875rem);\n  font-weight: var(--menoo-font-weight-medium, 500);\n  cursor: pointer;\n  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\n  position: relative;\n  overflow: hidden;\n}\n.item-add-btn[data-v-49897e3c]::after {\n  content: "";\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 0;\n  height: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.5);\n  transform: translate(-50%, -50%);\n  transition: width 0.6s, height 0.6s;\n}\n.item-add-btn[data-v-49897e3c]:active::after {\n  width: 300px;\n  height: 300px;\n}\n.item-add-btn[data-v-49897e3c]:hover {\n  background: var(--menoo-primary-dark, #996d1a);\n  transform: translateY(-1px);\n  box-shadow: 0 2px 8px rgba(240, 172, 40, 0.3);\n}\n.item-add-btn[data-v-49897e3c]:active {\n  transform: translateY(0);\n}\n.item-add-btn--success[data-v-49897e3c] {\n  animation: add-to-cart-success-49897e3c 0.6s ease;\n}\n@keyframes add-to-cart-success-49897e3c {\n0% {\n    transform: scale(1);\n}\n25% {\n    transform: scale(0.95);\n}\n50% {\n    transform: scale(1.05);\n    background: var(--menoo-success, #ffbe3b);\n}\n75% {\n    transform: scale(1);\n    background: var(--menoo-success, #ffbe3b);\n}\n100% {\n    transform: scale(1);\n    background: var(--menoo-primary, #f0ac28);\n}\n}\n.no-items[data-v-49897e3c] {\n  text-align: center;\n  padding: var(--menoo-spacing-4, 32px);\n  color: var(--menoo-text-secondary, #757575);\n}\n@media (max-width: 768px) {\n.items-grid[data-v-49897e3c] {\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n}\n.item-image[data-v-49897e3c] {\n    height: 140px;\n}\n.item-name[data-v-49897e3c] {\n    font-size: var(--menoo-font-size-md, 1rem);\n}\n.item-description[data-v-49897e3c] {\n    font-size: var(--menoo-font-size-xs, 0.75rem);\n}\n.item-content[data-v-49897e3c] {\n    padding: var(--menoo-spacing-1, 8px);\n}\n.item-footer[data-v-49897e3c] {\n    flex-direction: column;\n    gap: 8px;\n    align-items: stretch;\n}\n.item-add-btn[data-v-49897e3c] {\n    width: 100%;\n    padding: 8px 12px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n}\n';
+const MenooItemGrid = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["styles", [_style_0$3]], ["__scopeId", "data-v-49897e3c"]]);
 const getSlug = (str) => {
   const normalizedStr = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   return normalizedStr.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -10675,18 +10779,20 @@ class MenooSDK {
    * Get total price
    */
   getTotalPrice() {
+    var _a, _b, _c;
     const orderStore = useOrderStore(pinia);
     const restaurantStore = useRestaurantStore(pinia);
     const cart2 = orderStore.getCart;
-    const restaurant2 = restaurantStore.data;
-    const mode = orderStore.type;
-    let deliveryFee = 0;
-    if (restaurant2 && mode === "delivery") {
-      const threshold = restaurant2.delivery.feeThreshold || 0;
-      const fee = restaurant2.delivery.fee || 0;
-      deliveryFee = cart2.totalPrice >= threshold ? 0 : fee;
-    }
-    return cart2.totalPrice + deliveryFee;
+    const deposit = cartProductFees(
+      (_a = restaurantStore.data) == null ? void 0 : _a.productFees,
+      orderStore.type,
+      cart2.items
+    ).reduce((total, fee) => total + fee.price, 0);
+    return cart2.totalPrice + deposit + cartDeliveryFee(
+      (_c = (_b = restaurantStore.data) == null ? void 0 : _b.derivedData) == null ? void 0 : _c.deliveryZone,
+      orderStore.type,
+      cart2.totalPrice
+    );
   }
   /**
    * Clear cart

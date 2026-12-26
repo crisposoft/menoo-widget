@@ -1,4 +1,4 @@
-import { ItemDiscountPricing, PublicDiscount } from '../utils/discounts';
+import { DiscountOrderType, ItemDiscountPricing, PublicDiscount } from '../utils/discounts';
 export interface Restaurant {
     _id: string;
     slug?: string;
@@ -7,15 +7,43 @@ export interface Restaurant {
         city?: string;
     };
     delivery: DeliveryConfig;
+    derivedData?: {
+        deliveryZone?: DeliveryZone;
+    };
+    productFees?: ProductFeeRule[];
     schedule?: Schedule;
     status?: "open" | "closed";
 }
+export interface DeliveryZone {
+    upTo: number;
+    price: number;
+    freeFrom?: number;
+    minOrder?: number;
+}
 export interface DeliveryConfig {
-    fee: number;
-    feeThreshold: number;
     types: Array<"delivery" | "pickup">;
     supportedPayments: Array<"COD" | "online">;
     schedule?: Schedule;
+}
+export type ProductFeeType = "sgr";
+export interface ProductFeeRule {
+    type: ProductFeeType;
+    price: number;
+    orderTypes: DiscountOrderType[];
+}
+export interface FeeReference {
+    type: ProductFeeType;
+    quantity: number;
+}
+export interface ItemSurcharge {
+    _id: string;
+    name: string;
+    charge: {
+        kind: "fixed" | "percentage";
+        amount?: number;
+        percentage?: number;
+    };
+    orderTypes: DiscountOrderType[];
 }
 export interface Schedule {
     monday?: TimeSlot[];
@@ -51,9 +79,11 @@ export interface MenuItem {
         thumbnailUrl: string;
     }>;
     options?: ItemOption[];
+    fees?: FeeReference[];
     category: string;
-    available?: boolean;
+    availableDelivery?: boolean;
     discount?: ItemDiscountPricing;
+    surcharges?: ItemSurcharge[];
 }
 export interface ItemOption {
     _id: string;
@@ -66,6 +96,7 @@ export interface OptionChoice {
     _id: string;
     name: string;
     price: number;
+    fees?: FeeReference[];
 }
 export interface OptionSelection {
     option: string;

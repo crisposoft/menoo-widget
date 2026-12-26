@@ -27,10 +27,18 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                             _id: string;
                             name: string;
                             price: number;
+                            fees?: {
+                                type: import('../types').ProductFeeType;
+                                quantity: number;
+                            }[] | undefined;
                         }[];
                     }[] | undefined;
+                    fees?: {
+                        type: import('../types').ProductFeeType;
+                        quantity: number;
+                    }[] | undefined;
                     category: string;
-                    available?: boolean | undefined;
+                    availableDelivery?: boolean | undefined;
                     discount?: {
                         discount: string;
                         rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -40,6 +48,16 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                         buy?: number | undefined;
                         get?: number | undefined;
                     } | undefined;
+                    surcharges?: {
+                        _id: string;
+                        name: string;
+                        charge: {
+                            kind: "fixed" | "percentage";
+                            amount?: number | undefined;
+                            percentage?: number | undefined;
+                        };
+                        orderTypes: import('../utils/discounts').DiscountOrderType[];
+                    }[] | undefined;
                 };
                 quantity: number;
                 options?: {
@@ -76,10 +94,18 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                         _id: string;
                         name: string;
                         price: number;
+                        fees?: {
+                            type: import('../types').ProductFeeType;
+                            quantity: number;
+                        }[] | undefined;
                     }[];
                 }[] | undefined;
+                fees?: {
+                    type: import('../types').ProductFeeType;
+                    quantity: number;
+                }[] | undefined;
                 category: string;
-                available?: boolean | undefined;
+                availableDelivery?: boolean | undefined;
                 discount?: {
                     discount: string;
                     rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -89,6 +115,16 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                     buy?: number | undefined;
                     get?: number | undefined;
                 } | undefined;
+                surcharges?: {
+                    _id: string;
+                    name: string;
+                    charge: {
+                        kind: "fixed" | "percentage";
+                        amount?: number | undefined;
+                        percentage?: number | undefined;
+                    };
+                    orderTypes: import('../utils/discounts').DiscountOrderType[];
+                }[] | undefined;
             };
             quantity: number;
             options?: {
@@ -124,10 +160,18 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                             _id: string;
                             name: string;
                             price: number;
+                            fees?: {
+                                type: import('../types').ProductFeeType;
+                                quantity: number;
+                            }[] | undefined;
                         }[];
                     }[] | undefined;
+                    fees?: {
+                        type: import('../types').ProductFeeType;
+                        quantity: number;
+                    }[] | undefined;
                     category: string;
-                    available?: boolean | undefined;
+                    availableDelivery?: boolean | undefined;
                     discount?: {
                         discount: string;
                         rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -137,6 +181,16 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                         buy?: number | undefined;
                         get?: number | undefined;
                     } | undefined;
+                    surcharges?: {
+                        _id: string;
+                        name: string;
+                        charge: {
+                            kind: "fixed" | "percentage";
+                            amount?: number | undefined;
+                            percentage?: number | undefined;
+                        };
+                        orderTypes: import('../utils/discounts').DiscountOrderType[];
+                    }[] | undefined;
                 };
                 quantity: number;
                 options?: {
@@ -177,10 +231,18 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                             _id: string;
                             name: string;
                             price: number;
+                            fees?: {
+                                type: import('../types').ProductFeeType;
+                                quantity: number;
+                            }[] | undefined;
                         }[];
                     }[] | undefined;
+                    fees?: {
+                        type: import('../types').ProductFeeType;
+                        quantity: number;
+                    }[] | undefined;
                     category: string;
-                    available?: boolean | undefined;
+                    availableDelivery?: boolean | undefined;
                     discount?: {
                         discount: string;
                         rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -190,6 +252,16 @@ export declare const useOrderStore: import('pinia').StoreDefinition<"order", {
                         buy?: number | undefined;
                         get?: number | undefined;
                     } | undefined;
+                    surcharges?: {
+                        _id: string;
+                        name: string;
+                        charge: {
+                            kind: "fixed" | "percentage";
+                            amount?: number | undefined;
+                            percentage?: number | undefined;
+                        };
+                        orderTypes: import('../utils/discounts').DiscountOrderType[];
+                    }[] | undefined;
                 };
                 quantity: number;
                 options?: {

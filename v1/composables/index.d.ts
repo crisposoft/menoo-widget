@@ -23,10 +23,18 @@ export declare function useCart(): {
                         _id: string;
                         name: string;
                         price: number;
+                        fees?: {
+                            type: import('../types').ProductFeeType;
+                            quantity: number;
+                        }[] | undefined;
                     }[];
                 }[] | undefined;
+                fees?: {
+                    type: import('../types').ProductFeeType;
+                    quantity: number;
+                }[] | undefined;
                 category: string;
-                available?: boolean | undefined;
+                availableDelivery?: boolean | undefined;
                 discount?: {
                     discount: string;
                     rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -36,6 +44,16 @@ export declare function useCart(): {
                     buy?: number | undefined;
                     get?: number | undefined;
                 } | undefined;
+                surcharges?: {
+                    _id: string;
+                    name: string;
+                    charge: {
+                        kind: "fixed" | "percentage";
+                        amount?: number | undefined;
+                        percentage?: number | undefined;
+                    };
+                    orderTypes: import('../utils/discounts').DiscountOrderType[];
+                }[] | undefined;
             };
             quantity: number;
             options?: {
@@ -48,8 +66,6 @@ export declare function useCart(): {
         totalPrice: number;
         totalCount: number;
     }>;
-    deliveryFee: import('vue').ComputedRef<number>;
-    totalWithDelivery: import('vue').ComputedRef<number>;
     addToCart: (item: MenuItem, options?: OptionSelection[], note?: string, quantity?: number) => void;
     updateCartItemQuantity: (index: number, newQuantity: number) => void;
     removeFromCart: (index: number) => void;
@@ -65,8 +81,6 @@ export declare function useRestaurant(): {
             city?: string | undefined;
         } | undefined;
         delivery: {
-            fee: number;
-            feeThreshold: number;
             types: Array<"delivery" | "pickup">;
             supportedPayments: Array<"COD" | "online">;
             schedule?: {
@@ -100,6 +114,19 @@ export declare function useRestaurant(): {
                 }[] | undefined;
             } | undefined;
         };
+        derivedData?: {
+            deliveryZone?: {
+                upTo: number;
+                price: number;
+                freeFrom?: number | undefined;
+                minOrder?: number | undefined;
+            } | undefined;
+        } | undefined;
+        productFees?: {
+            type: import('../types').ProductFeeType;
+            price: number;
+            orderTypes: import('../utils/discounts').DiscountOrderType[];
+        }[] | undefined;
         schedule?: {
             monday?: {
                 open: string;
@@ -156,10 +183,18 @@ export declare function useRestaurant(): {
                         _id: string;
                         name: string;
                         price: number;
+                        fees?: {
+                            type: import('../types').ProductFeeType;
+                            quantity: number;
+                        }[] | undefined;
                     }[];
                 }[] | undefined;
+                fees?: {
+                    type: import('../types').ProductFeeType;
+                    quantity: number;
+                }[] | undefined;
                 category: string;
-                available?: boolean | undefined;
+                availableDelivery?: boolean | undefined;
                 discount?: {
                     discount: string;
                     rewardKind: import('../utils/discounts').DiscountRewardKind;
@@ -169,6 +204,16 @@ export declare function useRestaurant(): {
                     buy?: number | undefined;
                     get?: number | undefined;
                 } | undefined;
+                surcharges?: {
+                    _id: string;
+                    name: string;
+                    charge: {
+                        kind: "fixed" | "percentage";
+                        amount?: number | undefined;
+                        percentage?: number | undefined;
+                    };
+                    orderTypes: import('../utils/discounts').DiscountOrderType[];
+                }[] | undefined;
             }[];
             order?: number | undefined;
         }[];
@@ -176,6 +221,10 @@ export declare function useRestaurant(): {
 };
 export declare function useFormatPrice(): {
     formatPrice: (price: number) => string;
+};
+export declare function useProductFees(): {
+    cartFees: import('vue').ComputedRef<import('../utils/fees').FeeLine[]>;
+    chargeLabels: (item: Pick<MenuItem, "fees" | "options" | "surcharges">) => string[];
 };
 export declare function useItemDiscount(item: MaybeRefOrGetter<MenuItem>): {
     pricing: import('vue').ComputedRef<ItemDiscountPricing | null>;

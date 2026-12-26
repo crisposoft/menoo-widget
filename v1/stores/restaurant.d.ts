@@ -11,8 +11,6 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
                 city?: string | undefined;
             } | undefined;
             delivery: {
-                fee: number;
-                feeThreshold: number;
                 types: Array<"delivery" | "pickup">;
                 supportedPayments: Array<"COD" | "online">;
                 schedule?: {
@@ -46,6 +44,19 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
                     }[] | undefined;
                 } | undefined;
             };
+            derivedData?: {
+                deliveryZone?: {
+                    upTo: number;
+                    price: number;
+                    freeFrom?: number | undefined;
+                    minOrder?: number | undefined;
+                } | undefined;
+            } | undefined;
+            productFees?: {
+                type: import('../types').ProductFeeType;
+                price: number;
+                orderTypes: import('../utils/discounts').DiscountOrderType[];
+            }[] | undefined;
             schedule?: {
                 monday?: {
                     open: string;
@@ -88,8 +99,6 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
             city?: string | undefined;
         } | undefined;
         delivery: {
-            fee: number;
-            feeThreshold: number;
             types: Array<"delivery" | "pickup">;
             supportedPayments: Array<"COD" | "online">;
             schedule?: {
@@ -123,6 +132,19 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
                 }[] | undefined;
             } | undefined;
         };
+        derivedData?: {
+            deliveryZone?: {
+                upTo: number;
+                price: number;
+                freeFrom?: number | undefined;
+                minOrder?: number | undefined;
+            } | undefined;
+        } | undefined;
+        productFees?: {
+            type: import('../types').ProductFeeType;
+            price: number;
+            orderTypes: import('../utils/discounts').DiscountOrderType[];
+        }[] | undefined;
         schedule?: {
             monday?: {
                 open: string;
@@ -164,8 +186,6 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
                 city?: string | undefined;
             } | undefined;
             delivery: {
-                fee: number;
-                feeThreshold: number;
                 types: Array<"delivery" | "pickup">;
                 supportedPayments: Array<"COD" | "online">;
                 schedule?: {
@@ -199,6 +219,19 @@ export declare const useRestaurantStore: import('pinia').StoreDefinition<"restau
                     }[] | undefined;
                 } | undefined;
             };
+            derivedData?: {
+                deliveryZone?: {
+                    upTo: number;
+                    price: number;
+                    freeFrom?: number | undefined;
+                    minOrder?: number | undefined;
+                } | undefined;
+            } | undefined;
+            productFees?: {
+                type: import('../types').ProductFeeType;
+                price: number;
+                orderTypes: import('../utils/discounts').DiscountOrderType[];
+            }[] | undefined;
             schedule?: {
                 monday?: {
                     open: string;

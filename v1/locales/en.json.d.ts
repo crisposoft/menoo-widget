@@ -82,6 +82,13 @@ declare const _default: {
   },
   "errors": {
     "fetchError": "Failed to load restaurant data"
+  },
+  "sgr": {
+    "fee": "SGR deposit",
+    "deposit": "+ {amount} SGR deposit"
+  },
+  "surcharge": {
+    "label": "+ {amount} {name}"
   }
 }
 ;

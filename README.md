@@ -112,7 +112,7 @@ const cart = MenooSDK.getCart();
 const itemCount = MenooSDK.getItemCount();
 // Returns: number (total quantity of all items)
 
-// Get total price (includes delivery fee)
+// Get total price (includes the delivery fee and the SGR deposit)
 const totalPrice = MenooSDK.getTotalPrice();
 // Returns: number (in restaurant's currency)
 ```

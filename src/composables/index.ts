@@ -6,6 +6,7 @@ import {
   useOrderStore,
   useRestaurantStore,
 } from "../stores";
+import { i18n } from "../services/i18n";
 import type { MenuItem, OptionSelection } from "../types";
 import { transformCartForApi, type ApiOrderItem } from "../utils/cart";
 import {
@@ -16,28 +17,12 @@ import {
   roundTwoDecimals,
   type ItemDiscountPricing,
 } from "../utils/discounts";
+import { cartProductFees, itemSurcharges, productFees } from "../utils/fees";
 
 export function useCart() {
   const orderStore = useOrderStore();
 
   const cart = computed(() => orderStore.getCart);
-
-  const deliveryFee = computed(() => {
-    const restaurantStore = useRestaurantStore();
-    const restaurant = restaurantStore.data;
-    const mode = orderStore.type;
-
-    if (!restaurant || mode !== "delivery") return 0;
-
-    const threshold = restaurant.delivery.feeThreshold || 0;
-    const fee = restaurant.delivery.fee || 0;
-
-    return cart.value.totalPrice >= threshold ? 0 : fee;
-  });
-
-  const totalWithDelivery = computed(
-    () => cart.value.totalPrice + deliveryFee.value
-  );
 
   const getCartForApi = (): ApiOrderItem[] => {
     return transformCartForApi(cart.value.items);
@@ -66,8 +51,6 @@ export function useCart() {
 
   return {
     cart,
-    deliveryFee,
-    totalWithDelivery,
     addToCart,
     updateCartItemQuantity,
     removeFromCart,
@@ -100,6 +83,45 @@ export function useFormatPrice() {
   return {
     formatPrice,
   };
+}
+
+export function useProductFees() {
+  const restaurantStore = useRestaurantStore();
+  const orderStore = useOrderStore();
+
+  const cartFees = computed(() =>
+    cartProductFees(
+      restaurantStore.data?.productFees,
+      orderStore.type,
+      orderStore.cart.items
+    )
+  );
+
+  const { t } = i18n.global;
+  const { formatPrice } = useFormatPrice();
+
+  const chargeLabels = (
+    item: Pick<MenuItem, "fees" | "options" | "surcharges">
+  ) => [
+    ...productFees(
+      restaurantStore.data?.productFees,
+      orderStore.type,
+      item
+    ).map((fee) =>
+      t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
+    ),
+    ...itemSurcharges(item, orderStore.type).map(({ name, charge }) =>
+      t("surcharge.label", {
+        name,
+        amount:
+          charge.kind === "fixed"
+            ? formatPrice(charge.amount ?? 0)
+            : `${charge.percentage}%`,
+      })
+    ),
+  ];
+
+  return { cartFees, chargeLabels };
 }
 
 export function useItemDiscount(item: MaybeRefOrGetter<MenuItem>) {

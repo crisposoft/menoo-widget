@@ -6,17 +6,28 @@
       class="menoo-price__original"
     >{{ formatPrice(item.price) }}</span>
     <span v-if="badgeLabel" class="menoo-price__badge">{{ badgeLabel }}</span>
+    <span
+      v-for="label in charges"
+      :key="label"
+      class="menoo-price__deposit"
+    >{{ label }}</span>
   </span>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useFormatPrice, useItemDiscount } from "../composables";
+import {
+  useFormatPrice,
+  useItemDiscount,
+  useProductFees,
+} from "../composables";
 import type { MenuItem } from "../types";
 
 const props = defineProps<{ item: MenuItem }>();
 
 const { formatPrice } = useFormatPrice();
+const { chargeLabels } = useProductFees();
+const charges = computed(() => chargeLabels(props.item));
 const { discountedUnitPrice, badgeLabel } = useItemDiscount(() => props.item);
 
 const mainPriceLabel = computed(() =>
@@ -42,6 +53,12 @@ const mainPriceLabel = computed(() =>
   font-size: var(--menoo-font-size-sm, 0.875rem);
   color: var(--menoo-text-secondary, #757575);
   text-decoration: line-through;
+}
+
+.menoo-price__deposit {
+  flex-basis: 100%;
+  font-size: var(--menoo-font-size-xs, 0.75rem);
+  color: var(--menoo-text-secondary, #757575);
 }
 
 .menoo-price__badge {

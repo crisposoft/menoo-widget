@@ -13,12 +13,11 @@
       <h2 class="category-header">{{ category.name }}</h2>
       <div class="items-grid">
         <div
-          v-for="item in category.items.filter((i) => i.availableDelivery !== false)"
+          v-for="item in category.items.filter(
+            (i) => i.availableDelivery !== false,
+          )"
           :key="item._id"
-          :class="[
-            'item-card',
-            { 'item-unavailable': item.availableDelivery === false },
-          ]"
+          class="item-card"
           @click="handleItemClick(item)"
         >
           <img
@@ -36,7 +35,6 @@
             <div class="item-footer">
               <MenooItemPrice :item="item" />
               <button
-                v-if="item.availableDelivery !== false"
                 class="item-add-btn"
                 @click.stop="handleQuickAdd(item, $event)"
               >
@@ -174,10 +172,8 @@ watch(activeId, (newActiveId) => {
 });
 
 const handleItemClick = (item: MenuItem) => {
-  if (item.availableDelivery !== false) {
-    selectedItem.value = item;
-    showDialog.value = true;
-  }
+  selectedItem.value = item;
+  showDialog.value = true;
 };
 
 const handleQuickAdd = (item: MenuItem, event: MouseEvent) => {
@@ -423,16 +419,6 @@ defineExpose({
   text-align: center;
   padding: var(--menoo-spacing-4, 32px);
   color: var(--menoo-text-secondary, #757575);
-}
-
-.item-unavailable {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.item-unavailable:hover {
-  transform: none;
-  box-shadow: var(--menoo-shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.12));
 }
 
 @media (max-width: 768px) {

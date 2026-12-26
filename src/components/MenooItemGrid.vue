@@ -13,11 +13,11 @@
       <h2 class="category-header">{{ category.name }}</h2>
       <div class="items-grid">
         <div
-          v-for="item in category.items.filter((i) => i.available !== false)"
+          v-for="item in category.items.filter((i) => i.availableDelivery !== false)"
           :key="item._id"
           :class="[
             'item-card',
-            { 'item-unavailable': item.available === false },
+            { 'item-unavailable': item.availableDelivery === false },
           ]"
           @click="handleItemClick(item)"
         >
@@ -36,7 +36,7 @@
             <div class="item-footer">
               <MenooItemPrice :item="item" />
               <button
-                v-if="item.available !== false"
+                v-if="item.availableDelivery !== false"
                 class="item-add-btn"
                 @click.stop="handleQuickAdd(item, $event)"
               >
@@ -174,7 +174,7 @@ watch(activeId, (newActiveId) => {
 });
 
 const handleItemClick = (item: MenuItem) => {
-  if (item.available !== false) {
+  if (item.availableDelivery !== false) {
     selectedItem.value = item;
     showDialog.value = true;
   }

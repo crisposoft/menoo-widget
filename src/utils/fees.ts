@@ -1,4 +1,5 @@
 import type {
+  CartItem,
   DeliveryZone,
   ItemSurcharge,
   MenuItem,
@@ -25,7 +26,7 @@ export const cartDeliveryFee = (
     ? zone.price
     : 0;
 
-export const sumFees = (fees: FeeLine[]): FeeLine[] => {
+const sumFees = (fees: FeeLine[]): FeeLine[] => {
   const totals = new Map<ProductFeeType, FeeLine>();
   fees.forEach((fee) => {
     const total = totals.get(fee.type);
@@ -66,6 +67,17 @@ export const productFees = (
         : [];
     });
 };
+
+export const cartProductFees = (
+  rules: ProductFeeRule[] | undefined,
+  orderType: DiscountOrderType,
+  items: CartItem[]
+): FeeLine[] =>
+  sumFees(
+    items.flatMap(({ item, options, quantity }) =>
+      productFees(rules, orderType, item, options, quantity)
+    )
+  );
 
 export const itemSurcharges = (
   item: Pick<MenuItem, "surcharges">,

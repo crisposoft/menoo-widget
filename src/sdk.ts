@@ -10,7 +10,7 @@ import {
 } from "./stores";
 import type { Cart, WidgetConfig } from "./types";
 import { transformCartForApi, type ApiOrderItem } from "./utils/cart";
-import { cartDeliveryFee } from "./utils/fees";
+import { cartDeliveryFee, cartProductFees } from "./utils/fees";
 
 // Import and register components
 import { registerComponents } from "./components";
@@ -157,9 +157,15 @@ export class MenooSDK {
     const orderStore = useOrderStore(pinia);
     const restaurantStore = useRestaurantStore(pinia);
     const cart = orderStore.getCart;
+    const deposit = cartProductFees(
+      restaurantStore.data?.productFees,
+      orderStore.type,
+      cart.items
+    ).reduce((total, fee) => total + fee.price, 0);
 
     return (
       cart.totalPrice +
+      deposit +
       cartDeliveryFee(
         restaurantStore.data?.derivedData?.deliveryZone,
         orderStore.type,

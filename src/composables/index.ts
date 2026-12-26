@@ -17,7 +17,7 @@ import {
   roundTwoDecimals,
   type ItemDiscountPricing,
 } from "../utils/discounts";
-import { itemSurcharges, productFees, sumFees } from "../utils/fees";
+import { cartProductFees, itemSurcharges, productFees } from "../utils/fees";
 
 export function useCart() {
   const orderStore = useOrderStore();
@@ -89,24 +89,11 @@ export function useProductFees() {
   const restaurantStore = useRestaurantStore();
   const orderStore = useOrderStore();
 
-  const feesFor = (
-    item: Pick<MenuItem, "fees" | "options">,
-    options?: OptionSelection[],
-    count?: number
-  ) =>
-    productFees(
+  const cartFees = computed(() =>
+    cartProductFees(
       restaurantStore.data?.productFees,
       orderStore.type,
-      item,
-      options,
-      count
-    );
-
-  const cartFees = computed(() =>
-    sumFees(
-      orderStore.cart.items.flatMap((cartItem) =>
-        feesFor(cartItem.item, cartItem.options, cartItem.quantity)
-      )
+      orderStore.cart.items
     )
   );
 
@@ -116,7 +103,11 @@ export function useProductFees() {
   const chargeLabels = (
     item: Pick<MenuItem, "fees" | "options" | "surcharges">
   ) => [
-    ...feesFor(item).map((fee) =>
+    ...productFees(
+      restaurantStore.data?.productFees,
+      orderStore.type,
+      item
+    ).map((fee) =>
       t(`${fee.type}.deposit`, { amount: formatPrice(fee.price) })
     ),
     ...itemSurcharges(item, orderStore.type).map(({ name, charge }) =>

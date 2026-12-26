@@ -93,7 +93,7 @@ export interface MenuItem {
   options?: ItemOption[];
   fees?: FeeReference[];
   category: string;
-  available?: boolean;
+  availableDelivery?: boolean;
   // Promotional pricing embedded by the public API (automatic discounts only).
   discount?: ItemDiscountPricing;
   surcharges?: ItemSurcharge[];
